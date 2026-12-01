@@ -1,112 +1,89 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134911;
-	b=vnF6pOGozVQ61l2sttDt/p6FMi0qWAjFrQwXpRLraXzgaJiMT4ykZrgnyYnVibRzeFj2
-	 1LuI7C0wwF+ff/qX+rFiLDHp4j8UtJzQ1PNwFLfUR4uqsD1nFDprJXKbILmbLf3i0HOzJ
-	 xAwWl9+jgDPFAESmhzqgI6bNMHmf8/YL+jjaJ/IrosRplFc7cdrGobRqqQ08X6ayRoF21
-	 yojZVPmHJ50QEiZE77qCaIKV7ip5xQPAFsqDCaBzPDdiEbXFOwovLTdP28I7dwReRpndt
-	 UPHRHwxyaLp0Jh9alUki45q+ccewkelxEaQcFJ5RCXGHytq5wjas8ahUWeg8WubPDFg==
+	t=1796145187;
+	b=0puHJYOcFWRPyEip2wvra0SpaDlGyoa8SkymWoD1LCJ7ih960FZ72c5adx+6qLMBY9sY
+	 E7D1sJ5E9SymVB1DEw6yZqf38KqkWInB9XevidOOIEziuK2SZlX6Hgkl3GMyxDTmfwctY
+	 HDAyz5sBCbCPgZDT0fxrnOF3lylTMlU1YU67ZnOfenl5M6T09qmFDraFXqaxbh3t4TION
+	 SXvNgKJEbzw6JehNNqqzXLJ5OUCsqkxavGbgrG7233bsNfuNj+/m5IEfIe0UlAzJ44pQR
+	 +GLf/N2FpAzy6GqGMzequvRdp+vj4bRPqGiYI+3YY463X2wvuOKjGGs/X1TiB8M2liQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134911;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=BKUcJS4A0xtghTRD9ykNqZSov/JmywiZBKImLMyGR20=;
-	b=GCc5FXfhdLXwLrcdbRszmILm8px8fnSeCdmfPUebZze1THbSFe5Szy7Puc4PWr9I9+wn
-	 lAgQ3YW8FtMWo4Kb5Xmgto0ZxUnMz+gO3mCi44RSw8wKUz5t3iRrgGzZ/ImQcSDLdVK1R
-	 M+Qbyd3rbsyEEyC6YZMzJ86dTfXxv+kOrYpWAPhLq1aG/hHW5MgqOgWV8556TuRqMLcpd
-	 5MqHf2Ute/0Ony9VzNR2TQE0/sI2xMvbQ3BP173Faj2v8OmsLcWGwxE4Jkzlw1AOdu/VQ
-	 s0IL9dMiwPwn5rqo3AsvYRfvUK3m8ZpqujllOC67JLdrrOtyYIB1ctlOfWnSRSzwByw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145187;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-Spamd-Result:
+	 X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=6rDoD09Aj+9/D7kyanphjoQksVuAzPpQnZyGBF+Pq94=;
+	b=0FMIhJSvghDM+W+Wp/xIFMEZb64OSRQU0TmqKRUFvHLxZTwZvOZq0P72B7/JKyQOBJK8
+	 enXu/cQxPXJjYoTHskPEjGICDfx5I2gGDg+uawuMi0sSHARej0TPEHHnNawH+HfH+HWQc
+	 GpbPdIGMTPmQUNaAPMgTP5PdkRqDbAM8Mr9MCRjNHckWTN5fN2sU9QeIsJ7p4eRIRckZP
+	 Rg8jIf4Y+CGdysRaq4ctWlQxv+WG1+GMTZuznNkrKn1oUZgN5X/0hjP9FGZ9wSCQT1u9k
+	 ZWuy7NDtjsaPQiDByH55oa18IkdgrWZmk/Vh6mOlTVH32FexFgap04uiILCQeJLOtLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cZeKa597;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=La5OGaJm;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cZeKa597;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=La5OGaJm;
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=DQ2f45Rg;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=DQ2f45Rg;
 	arc=none smtp.remote-ip=195.135.223.130
 Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F48606A320;
-	Tue,  1 Dec 2026 14:21:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65F48606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E3EC606A320;
+	Tue,  1 Dec 2026 17:13:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E3EC606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cZeKa597;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=La5OGaJm;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cZeKa597;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=La5OGaJm
+	dkim=pass (1024-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=DQ2f45Rg;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=DQ2f45Rg
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 854042228D;
-	Tue,  1 Dec 2026 14:21:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796134909; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 5F5162229C;
+	Tue,  1 Dec 2026 17:13:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796145185; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=BKUcJS4A0xtghTRD9ykNqZSov/JmywiZBKImLMyGR20=;
-	b=cZeKa597oJT8SBK4Q9FVzOiksVul23pYkOP/2zH2H7Jd2TrXMF5gxYRGr0uOxZLDyLsJVY
-	O/hK3wVwKgQFdGNp875EDyZa74hxQd4oHMDYTbOly/FVdcZDEdi7girVYGcQK4SX+741gn
-	VfbjEy1TwCyMcn6n2IvitxFklS+pdjc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796134909;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BKUcJS4A0xtghTRD9ykNqZSov/JmywiZBKImLMyGR20=;
-	b=La5OGaJm32vN60GrtwgIHPXHbB8g5DOxvHXx83rtmi5+yz9rKK5OQvTHzVkLASJQdvm7aY
-	TejYR1tCRuymKsCw==
+	bh=6rDoD09Aj+9/D7kyanphjoQksVuAzPpQnZyGBF+Pq94=;
+	b=DQ2f45RgO/1Z4yvwTNuG/OydFIS4ZfppKOzEbpXH9rOTsrZCqkdRi6IPk5hlY0j3xSYOKb
+	tMPXRv62Ls8TNKf6RO+PYCydvtjb1DUA+J0aUrHpV+i0YbAjTOG4wn9+zUMcKyrLTu2xJg
+	5GNwFKZGyLckkW3YQVMP8H/sGrysM7s=
 Authentication-Results: smtp-out1.suse.de;
 	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796134909; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796145185; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=BKUcJS4A0xtghTRD9ykNqZSov/JmywiZBKImLMyGR20=;
-	b=cZeKa597oJT8SBK4Q9FVzOiksVul23pYkOP/2zH2H7Jd2TrXMF5gxYRGr0uOxZLDyLsJVY
-	O/hK3wVwKgQFdGNp875EDyZa74hxQd4oHMDYTbOly/FVdcZDEdi7girVYGcQK4SX+741gn
-	VfbjEy1TwCyMcn6n2IvitxFklS+pdjc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796134909;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BKUcJS4A0xtghTRD9ykNqZSov/JmywiZBKImLMyGR20=;
-	b=La5OGaJm32vN60GrtwgIHPXHbB8g5DOxvHXx83rtmi5+yz9rKK5OQvTHzVkLASJQdvm7aY
-	TejYR1tCRuymKsCw==
+	bh=6rDoD09Aj+9/D7kyanphjoQksVuAzPpQnZyGBF+Pq94=;
+	b=DQ2f45RgO/1Z4yvwTNuG/OydFIS4ZfppKOzEbpXH9rOTsrZCqkdRi6IPk5hlY0j3xSYOKb
+	tMPXRv62Ls8TNKf6RO+PYCydvtjb1DUA+J0aUrHpV+i0YbAjTOG4wn9+zUMcKyrLTu2xJg
+	5GNwFKZGyLckkW3YQVMP8H/sGrysM7s=
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5A516134E9;
-	Tue,  1 Dec 2026 14:21:49 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1733F133F6;
+	Tue,  1 Dec 2026 17:13:05 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id yB/iDf3XDmtRRwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Tue, 01 Dec 2026 14:21:49 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id D212351533; Tue, 01 Dec 2026 15:21:44 +0100 (CET)
-Date: Tue, 1 Dec 2026 15:21:44 +0100
-From: Jan Kara <jack@suse.cz>
-To: Christian Brauner <brauner@kernel.org>
-Cc: linux-fsdevel@vger.kernel.org, 
-	Andreas Gruenbacher <agruenba@redhat.com>, gfs2@lists.linux.dev, Mike Marshall <hubcap@omnibond.com>, 
-	Martin Brandenburg <martin@omnibond.com>, devel@lists.orangefs.org, Dave Kleikamp <shaggy@kernel.org>, 
-	jfs-discussion@lists.sourceforge.net, Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org, 
-	David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
-	linux-afs@lists.infradead.org, Miklos Szeredi <miklos@szeredi.hu>, fuse-devel@lists.linux.dev, 
-	linux-block@vger.kernel.org, Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
-	linux-nfs@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>, 
-	Jaegeuk Kim <jaegeuk@kernel.org>, linux-fscrypt@vger.kernel.org, Jan Kara <jack@suse.cz>
-Subject: Re: [PATCH v3 0/13] fs: Various I_DIRTY_* state handling fixes
-Message-ID: <dm257r2kyljya5gvan334iievzvfdh5pk7zjjr7r6lv5yqh7ip@tt6ti5afh7tp>
-References: <20261123085601.21199-1-jack@suse.cz>
+	id wiEgNCAAD2vpKQAAD6G6ig
+	(envelope-from <neelx@suse.com>); Tue, 01 Dec 2026 17:13:05 +0000
+From: Daniel Vacek <neelx@suse.com>
+To: ebiggers@kernel.org,
+	linux-fscrypt@vger.kernel.org
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Daniel Vacek <neelx@suse.com>
+Subject: Re: [PATCH] fscrypt: Avoid dynamic allocation in fscrypt_get_devices()
+Date: Tue,  1 Dec 2026 18:13:02 +0100
+Message-ID: <20261201171303.84339-1-neelx@suse.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20260720174558.GC1865@quark>
+References: <20260720174558.GC1865@quark>
 X-Mailing-List: linux-fscrypt@vger.kernel.org
 List-Id: <linux-fscrypt.vger.kernel.org>
 List-Post: <mailto:linux-fscrypt@vger.kernel.org>
@@ -116,68 +93,63 @@ List-Unsubscribe: <mailto:linux-fscrypt+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fscrypt+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261123085601.21199-1-jack@suse.cz>
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-12.80 / 50.00];
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-11.80 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-0.995];
 	MIME_GOOD(-0.10)[text/plain];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo];
 	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[24];
+	ARC_NA(0.00)[];
 	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
 	TO_DN_SOME(0.00)[];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email]
-X-Spam-Score: -12.80
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	RCPT_COUNT_FIVE(0.00)[5];
+	RCVD_TLS_ALL(0.00)[]
+X-Spam-Score: -11.80
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-Hi Christian!
+> When a blk_crypto_key starts being used or is evicted, fs/crypto/ calls
+> fscrypt_get_devices() to get the filesystem's list of block devices,
+> then iterates over them and calls blk_crypto_config_supported(),
+> blk_crypto_start_using_key(), or blk_crypto_evict_key() on each one.
+> 
+> Currently, the block device pointers are placed in a dynamically
+> allocated array.  This dynamic allocation is problematic because:
+> 
+> - It can fail, especially at the fscrypt_destroy_inline_crypt_key() call
+>   site when it's invoked for inode eviction under direct reclaim.
+> 
+> - fscrypt_destroy_inline_crypt_key() doesn't handle the failure.  It
+>   just zeroizes and frees the blk_crypto_key without calling
+>   blk_crypto_evict_key().  That causes a use-after-free.
+> 
+> For now, let's fix this in the straightforward and easily-backportable
+> way by switching to an on-stack array.  Currently the fscrypt
+> multi-device functionality is used only by f2fs, which has a hardcoded
+> limit of 8 block devices.  An on-stack array works fine for that.
+> 
+> (Of course, this solution won't scale up to large number of block
+> devices.  For that we'd need a different solution, like moving the block
+> device iteration into the filesystem.  Or in the case of btrfs, which
+> will only support blk-crypto-fallback, we should make it just call
+> blk-crypto-fallback directly, so the block devices won't be needed.)
 
-Can you please pick up this series? Only drop patch 13/13 because that does
-more harm than good but otherwise this looks ready to go... Thanks!
+For btrfs this could be a limitation for some setups.
+I'll be happy to make the change to the filesystem iteration.
+It looks quite straightforward.
 
-								Honza
+The reason is I'm actually working on a redesign which will
+enable btrfs to use the true inline encryption.
+Hopefully, it should simplify and unify things a bit.
 
-On Mon 23-11-26 10:00:35, Jan Kara wrote:
-> Hello,
-> 
-> this series is a result of my audit of I_DIRTY_* state handling fixes. Over the
-> years some pointless code or code with smaller or larger bugs has accumulated
-> in filesystems around handling of inode dirty state. In particular testing
-> for I_DIRTY_PAGES is very subtle (and racy without holding i_lock), some places
-> forget that I_DIRTY_TIME also means inode has dirty metadata etc. So this
-> patch set removes direct checks of dirtiness state from filesystems and either
-> change them to directly testing PAGECACHE_TAG_DIRTY or to a helper function
-> which performs appropriate dirtiness check reliably. I think this has gathered
-> enough feedback to enter VFS tree now.
-> 
-> Changes since v2:
-> * Added Reviewed-by tags
-> * Improved commit messages
-> 
-> Changes since v1:
-> * Fixed orangefs checking of inode dirtiness
-> * Added Reviewed-by & Acked-by tags
-> * Added Fixes tags
-> * Made gfs2_fsync() conversion more bug-to-bug compatible
-> 
-> 
-> 								Honza
-> Previous versions:
-> Link: http://lore.kernel.org/r/20261113083336.15152-1-jack@suse.cz # v1
-> Link: http://lore.kernel.org/r/20261116171044.6938-1-jack@suse.cz # v2
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+--nX
