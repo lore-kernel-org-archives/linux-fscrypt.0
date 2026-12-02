@@ -1,89 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145187;
-	b=0puHJYOcFWRPyEip2wvra0SpaDlGyoa8SkymWoD1LCJ7ih960FZ72c5adx+6qLMBY9sY
-	 E7D1sJ5E9SymVB1DEw6yZqf38KqkWInB9XevidOOIEziuK2SZlX6Hgkl3GMyxDTmfwctY
-	 HDAyz5sBCbCPgZDT0fxrnOF3lylTMlU1YU67ZnOfenl5M6T09qmFDraFXqaxbh3t4TION
-	 SXvNgKJEbzw6JehNNqqzXLJ5OUCsqkxavGbgrG7233bsNfuNj+/m5IEfIe0UlAzJ44pQR
-	 +GLf/N2FpAzy6GqGMzequvRdp+vj4bRPqGiYI+3YY463X2wvuOKjGGs/X1TiB8M2liQ==
+	t=1796200250;
+	b=TeRKja/TQnwWStheXdQuzuTnHOEMQmDVBOca5ESwpPLHbYB/yor8YkGU7eYAdHZFIPzC
+	 AwP4lMlcgINPHidRS/vy5dmtnUXkWFzD6b9VvBkjjQ47hbaj0kRcQFdR3V7StDbPwMaH7
+	 f1vUpqAT+5TGHIltjFRVKD5t9u14sjWpAtwnYKcTvJXTvZDWDYQq988DrhMnx2KHraufu
+	 coPwcc2DUiwGbcvPwpTrQ3GbLHRf2r9aUGGdLDKQr+C+WYlAwkiIAqUiGkJyUH8eNKjey
+	 26cUYVHq6UxoeteK7ZuahD1Tj02QcQFbNRL0UEmER42XdZc1MN+EWLzcJVNCfmo/c9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145187;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-Spamd-Result:
-	 X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=6rDoD09Aj+9/D7kyanphjoQksVuAzPpQnZyGBF+Pq94=;
-	b=0FMIhJSvghDM+W+Wp/xIFMEZb64OSRQU0TmqKRUFvHLxZTwZvOZq0P72B7/JKyQOBJK8
-	 enXu/cQxPXJjYoTHskPEjGICDfx5I2gGDg+uawuMi0sSHARej0TPEHHnNawH+HfH+HWQc
-	 GpbPdIGMTPmQUNaAPMgTP5PdkRqDbAM8Mr9MCRjNHckWTN5fN2sU9QeIsJ7p4eRIRckZP
-	 Rg8jIf4Y+CGdysRaq4ctWlQxv+WG1+GMTZuznNkrKn1oUZgN5X/0hjP9FGZ9wSCQT1u9k
-	 ZWuy7NDtjsaPQiDByH55oa18IkdgrWZmk/Vh6mOlTVH32FexFgap04uiILCQeJLOtLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200250;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=f7oM8ppR7a19BnQF7ecB+QIh78AD+JTEg9GfOb6XMbw=;
+	b=zMaMLXV0bb0DHf870FuJbcUChTp3IXpEHaTL+EzILQS53jNm4HLRhCkraOSxaKesMeZb
+	 XwT64+1CgyCbs4h7QM0qJ2PiQCGRFdlCRf2UshHZxiLl0mIJtyzCmhG5ZZBbW0JEV7+5f
+	 yl6Rfi+k2t8EZPWl2OO2JmwYfCfIHS1nfhRy6YmJ/IdJ8EMGjV+Szyn1zEhFBZb1MGGzy
+	 TFMMT0iuXJF3ktpv/6vRuLNBfglQ4coeAIaMVVQGNbfk+2g0h3xrl3AzmMANLJaTiHBl7
+	 ymcyuRDYC7ZFYwn0ZeBRt2pTAiKyYOtC3fhwqNWPl8DzkSAM9t1xgqwC7QbJVrN53ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=DQ2f45Rg;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=DQ2f45Rg;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8f37uJT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E3EC606A320;
-	Tue,  1 Dec 2026 17:13:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E3EC606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4443606A322;
+	Wed,  2 Dec 2026 08:30:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=DQ2f45Rg;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=DQ2f45Rg
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 5F5162229C;
-	Tue,  1 Dec 2026 17:13:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796145185; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=6rDoD09Aj+9/D7kyanphjoQksVuAzPpQnZyGBF+Pq94=;
-	b=DQ2f45RgO/1Z4yvwTNuG/OydFIS4ZfppKOzEbpXH9rOTsrZCqkdRi6IPk5hlY0j3xSYOKb
-	tMPXRv62Ls8TNKf6RO+PYCydvtjb1DUA+J0aUrHpV+i0YbAjTOG4wn9+zUMcKyrLTu2xJg
-	5GNwFKZGyLckkW3YQVMP8H/sGrysM7s=
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796145185; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=6rDoD09Aj+9/D7kyanphjoQksVuAzPpQnZyGBF+Pq94=;
-	b=DQ2f45RgO/1Z4yvwTNuG/OydFIS4ZfppKOzEbpXH9rOTsrZCqkdRi6IPk5hlY0j3xSYOKb
-	tMPXRv62Ls8TNKf6RO+PYCydvtjb1DUA+J0aUrHpV+i0YbAjTOG4wn9+zUMcKyrLTu2xJg
-	5GNwFKZGyLckkW3YQVMP8H/sGrysM7s=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1733F133F6;
-	Tue,  1 Dec 2026 17:13:05 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id wiEgNCAAD2vpKQAAD6G6ig
-	(envelope-from <neelx@suse.com>); Tue, 01 Dec 2026 17:13:05 +0000
-From: Daniel Vacek <neelx@suse.com>
-To: ebiggers@kernel.org,
-	linux-fscrypt@vger.kernel.org
-Cc: linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Daniel Vacek <neelx@suse.com>
-Subject: Re: [PATCH] fscrypt: Avoid dynamic allocation in fscrypt_get_devices()
-Date: Tue,  1 Dec 2026 18:13:02 +0100
-Message-ID: <20261201171303.84339-1-neelx@suse.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20260720174558.GC1865@quark>
-References: <20260720174558.GC1865@quark>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8f37uJT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3C2B1F00893;
+	Wed,  2 Dec 2026 08:30:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796200250;
+	bh=f7oM8ppR7a19BnQF7ecB+QIh78AD+JTEg9GfOb6XMbw=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=W8f37uJTyxw5BY2lI8U/SECWMxpRAi6ZuIc3VRfSs+otm50dEt41O7hYlChtj6bUW
+	 zozPAKKXht6gJQ7XT9wWprSME08hXNeVDUD963rPS6+0kp0OknhPP3JTh46FH6U1UY
+	 UUi9YsJ0B1os0tjycbBivTlRpH9t21yzs9ow9nCsSd/5QAcGW+iSWvF/Wta0RlM8jF
+	 EQ6H1bGR5mg0B21uJXJCBPpPsGeYKLe4HR8U+Qv4xPrpoYeYKHNrs1awNdeSbuKc1y
+	 tNyR6K2IYxl81YuEeAmNup6AasSMDfeLDrP3yZb4tM9GA7zJ7DerNl9lWO2Fb2erhz
+	 nO9/eMVZgQSzA==
+From: Christian Brauner <brauner@kernel.org>
+To: Jan Kara <jack@suse.cz>
+Cc: linux-fsdevel@vger.kernel.org, 
+ Andreas Gruenbacher <agruenba@redhat.com>, gfs2@lists.linux.dev, 
+ Mike Marshall <hubcap@omnibond.com>, 
+ Martin Brandenburg <martin@omnibond.com>, devel@lists.orangefs.org, 
+ Dave Kleikamp <shaggy@kernel.org>, jfs-discussion@lists.sourceforge.net, 
+ Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org, 
+ David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
+ linux-afs@lists.infradead.org, Miklos Szeredi <miklos@szeredi.hu>, 
+ fuse-devel@lists.linux.dev, linux-block@vger.kernel.org, 
+ Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+ linux-nfs@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>, 
+ Jaegeuk Kim <jaegeuk@kernel.org>, linux-fscrypt@vger.kernel.org
+In-Reply-To: <20261123085601.21199-1-jack@suse.cz>
+References: <20261123085601.21199-1-jack@suse.cz>
+Subject: Re: [PATCH v3 0/13] fs: Various I_DIRTY_* state handling fixes
+Message-Id: <20261202-korallen-unabsehbar-helft-97c2e9bd4c9c@brauner>
+Date: Wed, 02 Dec 2026 09:30:42 +0100
 X-Mailing-List: linux-fscrypt@vger.kernel.org
 List-Id: <linux-fscrypt.vger.kernel.org>
 List-Post: <mailto:linux-fscrypt@vger.kernel.org>
@@ -93,63 +68,62 @@ List-Unsubscribe: <mailto:linux-fscrypt+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fscrypt+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-11.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-0.995];
-	MIME_GOOD(-0.10)[text/plain];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo];
-	FROM_HAS_DN(0.00)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	TO_DN_SOME(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	RCPT_COUNT_FIVE(0.00)[5];
-	RCVD_TLS_ALL(0.00)[]
-X-Spam-Score: -11.80
-X-Spam-Level: 
-X-Spam-Flag: NO
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-04696
 
-> When a blk_crypto_key starts being used or is evicted, fs/crypto/ calls
-> fscrypt_get_devices() to get the filesystem's list of block devices,
-> then iterates over them and calls blk_crypto_config_supported(),
-> blk_crypto_start_using_key(), or blk_crypto_evict_key() on each one.
+On Mon, 23 Nov 2026 10:00:35 +0100, Jan Kara wrote:
+> this series is a result of my audit of I_DIRTY_* state handling fixes. Over the
+> years some pointless code or code with smaller or larger bugs has accumulated
+> in filesystems around handling of inode dirty state. In particular testing
+> for I_DIRTY_PAGES is very subtle (and racy without holding i_lock), some places
+> forget that I_DIRTY_TIME also means inode has dirty metadata etc. So this
+> patch set removes direct checks of dirtiness state from filesystems and either
+> change them to directly testing PAGECACHE_TAG_DIRTY or to a helper function
+> which performs appropriate dirtiness check reliably. I think this has gathered
+> enough feedback to enter VFS tree now.
 > 
-> Currently, the block device pointers are placed in a dynamically
-> allocated array.  This dynamic allocation is problematic because:
-> 
-> - It can fail, especially at the fscrypt_destroy_inline_crypt_key() call
->   site when it's invoked for inode eviction under direct reclaim.
-> 
-> - fscrypt_destroy_inline_crypt_key() doesn't handle the failure.  It
->   just zeroizes and frees the blk_crypto_key without calling
->   blk_crypto_evict_key().  That causes a use-after-free.
-> 
-> For now, let's fix this in the straightforward and easily-backportable
-> way by switching to an on-stack array.  Currently the fscrypt
-> multi-device functionality is used only by f2fs, which has a hardcoded
-> limit of 8 block devices.  An on-stack array works fine for that.
-> 
-> (Of course, this solution won't scale up to large number of block
-> devices.  For that we'd need a different solution, like moving the block
-> device iteration into the filesystem.  Or in the case of btrfs, which
-> will only support blk-crypto-fallback, we should make it just call
-> blk-crypto-fallback directly, so the block devices won't be needed.)
+> [...]
 
-For btrfs this could be a limitation for some setups.
-I'll be happy to make the change to the filesystem iteration.
-It looks quite straightforward.
+Applied to the vfs-7.5.writeback branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.writeback branch should appear in linux-next soon.
 
-The reason is I'm actually working on a redesign which will
-enable btrfs to use the true inline encryption.
-Hopefully, it should simplify and unify things a bit.
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
---nX
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.writeback
+
+[01/13] bdev: Drop pointless loop from blkdev_flush_mapping()
+        https://git.kernel.org/vfs/vfs/c/ad65f26a4d9d
+[02/13] xfs: Drop pointless I_DIRTY_PAGES check in xfs_can_free_cowblocks()
+        https://git.kernel.org/vfs/vfs/c/7fd3a7d32e05
+[03/13] orangefs: Check PAGECACHE_TAG_DIRTY instead of I_DIRTY_PAGES inode state
+        https://git.kernel.org/vfs/vfs/c/966cc230ee14
+[04/13] fs: Provide inode_is_dirty() helper
+        https://git.kernel.org/vfs/vfs/c/f0a63a136559
+[05/13] jfs: Use inode_is_dirty() in jfs_fsync()
+        https://git.kernel.org/vfs/vfs/c/8a9e30dfe67f
+[06/13] gfs2: Avoid racy dirtiness check in gfs2_fsync()
+        https://git.kernel.org/vfs/vfs/c/f39090624122
+[07/13] fuse: Use inode_is_dirty() check in fuse_evict_inode()
+        https://git.kernel.org/vfs/vfs/c/a28313a320a9
+[08/13] fs: Provide inode_or_folios_dirty() helper
+        https://git.kernel.org/vfs/vfs/c/a97fc22490cb
+[09/13] gfs2: Fix dirtiness checks in gfs2_write_inode() and evict_linked_inode()
+        https://git.kernel.org/vfs/vfs/c/bf75fbb61590
+[10/13] afs: Use inode_or_folios_dirty() in afs_evict_inode()
+        https://git.kernel.org/vfs/vfs/c/d7119953e3ad
+[11/13] nfsd: Use inode_or_folios_dirty() for dirtiness check in wait_for_concurrent_writes()
+        https://git.kernel.org/vfs/vfs/c/2033323e6063
+[12/13] fscrypt: Use inode_or_folios_dirty() instead of explicit state check
+        https://git.kernel.org/vfs/vfs/c/42d96db8d6da
+[13/13] fs: Use inode_or_folios_dirty() in __inode_lru_list_add()
+        https://git.kernel.org/vfs/vfs/c/ed23fd396ee9
+
