@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796609175;
-	b=BU1Fcd1P+8iuUatmOx9wI6AkZCs785rXZGx6jrUNqpolpiPoLl4kGvU3LjaQwOy7vySH
-	 h0U+qb3bdFhGmnRU8xRs2vg6iQ+d/BwNuJEgxwYc53eux5eyyrxTMMWZCYhOnyPwSITNr
-	 9Uuv7MmHXxVTz16/2DlYKy5BfH03G7G/n+dNEoIuJ9Is5w8u9U/R6JzmTl+DJVnNXOcib
-	 /VCMeU7HXTfFtvStq0MXaZo09deWob6UzhIR15dymSCCmKgn1Rks3X8LzP6R6JdCzOk+s
-	 yCbMWHp8e8kLbrvgxGSZgt3U47tsG7cxH/Md1oMBVr7OmTWoXGNM42MN93O6Q7gL04Q==
+	t=1796613307;
+	b=uJbot4vcM9ql2Yz3NROgKdFkAWZm50V1QrAm3R46JA9ulqvu5a7IpDY3C8Tq4uYrLAhJ
+	 GgxmxYY7WCQPYbJVXs3+irB67iJv2R1Ng5sO2iKSE5m/ADmGiz+65WVk2EOwI1RnYSYMu
+	 tWTas0r7RKywLaZ9TVnOE8L2ajM2DZaijOraIpHCcPYY1vK4suwbpfvm20Yg71F3gnH68
+	 Y5kE2on0LHAexZXppkRURqqMlkQhtG3rjJgU8QMWSiAqAqE1XTgx/e2YtWg1QOhvaISAQ
+	 y/oyzajkLascNqBsdfJt2AigyhYmt/meS1PFM08/IyXoJAxPP72iRBwp2MVCq7dVA8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796609175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796613307;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=F1kKcVkszEYpLPyDZolqxUhtIQxi+qEqcMoLzYUxcp0=;
-	b=ZZ8icCB3aHdHdRW9VIDtPoQQJljptpHE76DFgS2cZNaKe8W0JGmZNql/tJRNRnpaLvSm
-	 HTn3Kk+n3GfxaETubvJLt9/ZL0VPXcbhSP8ELpSJ348wWbHNadrrqaxAX/V6DoRdWzhHl
-	 NqxlcgkV16mQs5pSUGUcuuVD1mqtWv1S/2z6mcEdFovO8+RgfejedLKd31MMfn1wc2a6g
-	 7E7AdiAX6xh+c2aVqJsVLrk+jW9om3VE2Q3RanC4+4/hCY0aBw8CSZWsOmehzLg7y6YTo
-	 1LnzzpFh1/A6XtQ7VmNJkAB9FYpvfdqhJDqXTKY/rjgupI5YGFMKK+6va8MtjOMy2BA==
+	bh=VeljfC+yBFoZqkOp/8zbuJ6OOH174+A7kytqfJVrzi8=;
+	b=DM9rtzP7B1aSzq4IFGu/vEyBObC+vQHm8LV+nVvyj3GUMCNcqOPaxJ+J05ZAc5FUOh3E
+	 Kwoi3c66Yt5mZBkcOJ3O0DEyXKtH97P5owwzodAIzKdPN6xdRQzOOm/igHyxwRsrMo1ah
+	 8SMap+x22wk4fwYIxl5a4Xgnne/TCM+eT8f2Co7sESriI88Xw6HsNj5X16XfdZEReC+2f
+	 WyieHgCEbVk233Kn4E63ybN3npv3BbBTKVcFXAZUcuSt7B69I9WpQdtnnBZaiG0XCsMnf
+	 Ue63nxZClxY8VIVVSKEeOxRfFqQoWYW1gy4xSwYN5QaeW/n0BxQVSh1AHqVzrFz3MoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL779sSZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eu27sDX4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 543F4606A321
-	for <linux-fscrypt@vger.kernel.org>; Mon,  7 Dec 2026 02:06:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A3C2606A31F
+	for <linux-fscrypt@vger.kernel.org>; Mon,  7 Dec 2026 03:15:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL779sSZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE5781F00936;
-	Mon,  7 Dec 2026 02:06:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eu27sDX4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 219D21F0093B;
+	Mon,  7 Dec 2026 03:15:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796609174;
-	bh=F1kKcVkszEYpLPyDZolqxUhtIQxi+qEqcMoLzYUxcp0=;
+	s=k20260515; t=1796613307;
+	bh=VeljfC+yBFoZqkOp/8zbuJ6OOH174+A7kytqfJVrzi8=;
 	h=From:To:Cc:Subject:Date;
-	b=AL779sSZkLifmBoZ0zxx9heSwJqDz1ZnoszAPigAX9/qH+PD4u/LTX7e8BWyo3rnb
-	 Z0jlAwoIJCCZ0GAVttdtdU1XRgLwVVBNtlzu6P6B16qav4ampmik7h7HRYCRSCQ2VX
-	 Z4nJvAb58/PBFNaC1N+rK1y0On5XNB2wCHoCr9xShUHD/KQWhAj9Hjdkz1y5tXXwLo
-	 BoU0x9b9uhdBozC9nDjtDVUFXZvhxeCz+TTWWp5gRJNPLUth3hoTXXvcRqNEmlb1cl
-	 bO3l9sGY4UBvuoyWoYNE3hiwtNwzIX0bQKJYR89V/CMtW9E5/NH/OqgR/uwbf9IZXo
-	 R6rOTsqZm1fUw==
+	b=Eu27sDX4bexftUSOk+TRtbPHnNPq5PWNP1LVQFISDEg55KfTd5bRiFap+wC2mM2rA
+	 t+5IYC0zN4sbejXAYOj9IwLEUI3hHDzia8iZ2KQ+H8ypkjqz8b2QRjEb1nDq+9sCEm
+	 Bw26WDdBBMrjCQ5NXEH892ADDjGygzJIUQ2ebVbvVvBQD0KOqCNtjdrMK5Fny3EeQz
+	 SFcr627RNdqaMRuLl8t9mGgyQjFXgJMmZYJFyeM6RaSfZ9qSxCF/YEOgMQScMhOt9B
+	 h083ZQ8s0kBLu8RpgKMUGjyog6+ScqSgBkbjqdIH0mWHO4hGje9sTjF1k4gyf5xjqB
+	 uounSNeq+e4dQ==
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-fscrypt@vger.kernel.org
 Cc: Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH] fscrypt: Avoid temporarily double-charging the key quota
-Date: Sun,  6 Dec 2026 18:06:03 -0800
-Message-ID: <20261207020603.77422-1-ebiggers@kernel.org>
+Subject: [PATCH] fscrypt: Defensively check oname->len in fscrypt_fname_disk_to_usr()
+Date: Sun,  6 Dec 2026 19:14:56 -0800
+Message-ID: <20261207031456.91592-1-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc0.2.g460126620f
 X-Mailing-List: linux-fscrypt@vger.kernel.org
 List-Id: <linux-fscrypt.vger.kernel.org>
@@ -57,61 +57,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If FS_IOC_ADD_ENCRYPTION_KEY re-adds an "incompletely removed" v2 master
-key concurrently with the last referencing inode being evicted, it
-temporarily double-charges the user's keyrings quota for that key.
+fscrypt_fname_disk_to_usr() assumes that its caller provided an output
+buffer of sufficient size.  While all current callers (except ext4's
+dx_show_leaf() which is debugging code not built into the binary)
+satisfy this precondition, add defensive checks to enforce it.
 
-As a result, if the user happens to have remaining quota for only one
-key, EDQUOT could occur spuriously.
+Also update the dst_sg initialization to use iname->len rather than
+oname->len, matching the length actually decrypted.  This doesn't change
+behavior, but it avoids an edge case in crypto_skcipher.
 
-Of course, this doesn't affect practical use where usage stays well
-below the quota.  The key quotas exist only to prevent denial-of-service
-attacks; users aren't supposed to get anywhere close to them.
-
-Nevertheless, fix it by clearing mk_users from the old struct
-fscrypt_master_key that's pending destruction.  That releases its quota
-before charging the newly created struct fscrypt_master_key.
-
-Also drop the structural reference to the old struct a bit earlier.
-
-Fixes: d7e7b9af104c ("fscrypt: stop using keyrings subsystem for fscrypt_master_key")
 Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
- fs/crypto/keyring.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ fs/crypto/fname.c | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
 
-diff --git a/fs/crypto/keyring.c b/fs/crypto/keyring.c
-index 37365fa1abf85..aa9638a40b099 100644
---- a/fs/crypto/keyring.c
-+++ b/fs/crypto/keyring.c
-@@ -492,7 +492,11 @@ static int add_existing_master_key(struct fscrypt_master_key *mk,
- 			 * Raced with the last active ref being dropped, so the
- 			 * key has become, or is about to become, "absent".
- 			 * Therefore, we need to allocate a new key struct.
-+			 *
-+			 * For v2 keys, the key quota was already charged.
-+			 * Release it to avoid temporarily double-charging.
- 			 */
-+			clear_mk_users(mk);
- 			return KEY_DEAD;
- 		}
- 		move_master_key_secret(&mk->mk_secret, secret);
-@@ -526,6 +530,7 @@ static int do_add_master_key(struct super_block *sb,
- 		down_write(&mk->mk_sem);
- 		err = add_existing_master_key(mk, secret);
- 		up_write(&mk->mk_sem);
-+		fscrypt_put_master_key(mk);
- 		if (err == KEY_DEAD) {
- 			/*
- 			 * We found a key struct, but it's already been fully
-@@ -535,7 +540,6 @@ static int do_add_master_key(struct super_block *sb,
- 			 */
- 			err = add_new_master_key(sb, secret, mk_spec);
- 		}
--		fscrypt_put_master_key(mk);
+diff --git a/fs/crypto/fname.c b/fs/crypto/fname.c
+index be2a7e2b7e86d..bac63df0e1bf8 100644
+--- a/fs/crypto/fname.c
++++ b/fs/crypto/fname.c
+@@ -124,8 +124,9 @@ EXPORT_SYMBOL_GPL(fscrypt_fname_encrypt);
+  * @inode: inode of the parent directory (for regular filenames)
+  *	   or of the symlink (for symlink targets)
+  * @iname: the encrypted filename to decrypt
+- * @oname: (output) the decrypted filename.  The caller must have allocated
+- *	   enough space for this, e.g. using fscrypt_fname_alloc_buffer().
++ * @oname: output buffer for the decrypted filename.  Its size, @oname->len,
++ *	   must be at least @iname->len.  On success, @oname->len is set to the
++ *	   actual length of the decrypted filename.
+  *
+  * Return: 0 on success, -errno on failure
+  */
+@@ -140,13 +141,16 @@ static int fname_decrypt(const struct inode *inode,
+ 	struct scatterlist src_sg, dst_sg;
+ 	int err;
+ 
++	if (WARN_ON_ONCE(oname->len < iname->len))
++		return -ENOBUFS;
++
+ 	fscrypt_generate_iv(&iv, 0, ci);
+ 
+ 	skcipher_request_set_callback(
+ 		req, CRYPTO_TFM_REQ_MAY_BACKLOG | CRYPTO_TFM_REQ_MAY_SLEEP,
+ 		NULL, NULL);
+ 	sg_init_one(&src_sg, iname->name, iname->len);
+-	sg_init_one(&dst_sg, oname->name, oname->len);
++	sg_init_one(&dst_sg, oname->name, iname->len);
+ 	skcipher_request_set_crypt(req, &src_sg, &dst_sg, iname->len, &iv);
+ 	err = crypto_skcipher_decrypt(req);
+ 	if (err) {
+@@ -250,8 +254,12 @@ EXPORT_SYMBOL(fscrypt_fname_free_buffer);
+  * @iname: encrypted filename to convert.  May also be "." or "..", which
+  *	   aren't actually encrypted.
+  * @oname: output buffer for the user-presentable filename.  The caller must
+- *	   have allocated enough space for this, e.g. using
+- *	   fscrypt_fname_alloc_buffer().
++ *	   have allocated @oname->name and set @oname->len to its size.  If the
++ *	   inode's encryption key is known to have already been set up, then
++ *	   @iname->len bytes suffices; otherwise, max(@iname->len, NAME_MAX)
++ *	   bytes suffices (preferably just use fscrypt_fname_alloc_buffer()).
++ *	   On success, the user-presentable filename (not NUL-terminated) is
++ *	   written to @oname->name, and @oname->len is set to its actual length.
+  *
+  * If the key is available, we'll decrypt the disk name.  Otherwise, we'll
+  * encode it for presentation in fscrypt_nokey_name format.
+@@ -269,6 +277,8 @@ int fscrypt_fname_disk_to_usr(const struct inode *inode,
+ 	u32 size; /* size of the unencoded no-key name */
+ 
+ 	if (fscrypt_is_dot_dotdot(&qname)) {
++		if (WARN_ON_ONCE(oname->len < iname->len))
++			return -ENOBUFS;
+ 		oname->name[0] = '.';
+ 		oname->name[iname->len - 1] = '.';
+ 		oname->len = iname->len;
+@@ -305,6 +315,8 @@ int fscrypt_fname_disk_to_usr(const struct inode *inode,
+ 		       nokey_name.sha256);
+ 		size = FSCRYPT_NOKEY_NAME_MAX;
  	}
- 	return err;
- }
++	if (WARN_ON_ONCE(oname->len < BASE64_CHARS(size)))
++		return -ENOBUFS;
+ 	oname->len = base64_encode((const u8 *)&nokey_name, size,
+ 				   oname->name, false, BASE64_URLSAFE);
+ 	return 0;
 
 base-commit: 922335a27f332d2576a08c8befa17643b3521050
 -- 
