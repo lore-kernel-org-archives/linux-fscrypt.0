@@ -1,50 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796605601;
-	b=Hlr7VVrbHGnaD1j38bh6t0NkM6/PqY428BrbSgm0wwu6s0E3QehJTKw+fb85uQ4hkqFt
-	 ek2NVaQhMlt9QboEdg7i3M6RkZZIebG5NmhVCeUhRRcjElvI3f2tKsg7kS07HjeurOT+B
-	 aTfrSaGJ4n4S3tfBrXJ7yQZ7zRvGYM0MUP9I1Yf0gH3Kt9gpnNPs5CiMdPu+3MCqX4eHX
-	 rizuGw6nPJOmxbs6ycyKGk+96KQPvUhizelaQ7NRbfwGpXGlBMMEKTw7/+Bu+bcWb9JkW
-	 6lwhhfQ8/L0/0Wchuei912WOz+oHRnAWWRD9JPrqUg7mOyeh9w87NxCyMMl5RZNgWGA==
+	t=1796607682;
+	b=XOOj2wj1tukHcT5OtumBWvuy5zF2X22p/sb9x2TNusPpDi/8wLQSFnB2l7XJ+S4c1Use
+	 N1KKTGo1Bvf+YU6XU7PKWJ1KWDry23LzEPM/rNUORUs++n/lvtR2zzea+8mtRVPnQK/bL
+	 bh5IQxwKdfhTlsbS8pywryMda1jMWbpzqGAoLjaoHFT0tHpx0ozb3QD9MNTFD1iP/mlm2
+	 lPBl5NEcXXHFSLHdxT23sZaETsLHgKPAdQLKsXYoQhvV4dNHdAhvSv5zIMKXcSq/5nV6E
+	 546qf+/YHexDs5Ou1hrTL5fWUCfQShuBZWqwdgSE+iBbsXbUR62ItC0IUGO8XmLICOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796605601;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796607682;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=r1K21ZP+UW/wp1/TmFA2ccH7whVyveK0dvpjDb0ur6M=;
-	b=Tiy3d17XUdUzwSOdxHrjYD+0SgrhJbGWrgGdnlPaVaCnDbJ5ZHep5+bVDGnYEf+QaAUV
-	 qrx4+VTKuAk8sxvpve+sVtW+bjhuX9zky0GHGR6Ueesx4nL+ZMgZAXtxL9agpXvl4PLYU
-	 j9UvtvUZB2AMD2RKvERnaRiDiHrVDU5DwYiFMYo1WLR88cidm1UG4M/KEDj2oNStzfU4J
-	 91I+AoKFZX1gc/vOGZwVOLRrh0Rl6jpm6VaTMl3vJ0NSSEyDWApnb4z6wVebnx7rbSkTp
-	 zzYcnbt3c865jSxQPm/XzhFwTR/zZt/PtG6OoFuCv8DqTFNOXDkKiRRy2BMXnFHpvAA==
+	bh=TYsHs0rQeAoaka4Mg5u/pxEFfJmheNsF7lXt2wILrC0=;
+	b=lm/r/1dytblZuOJKC0nfEQyhGYc5ezSt81TZcNqEHQkJrHuYv52DKMvX2DJsEx57DtRv
+	 ZuKHiRRA6rvJ6One0c3VEXuYKRMWkJ1n9Rty90MPLtQ30pqOEN0H9I+UL4xJffaHEEDm8
+	 G9HVsy+efeEnXPAELroDmaXFRZOKjhjbtJOtOpL1wpbM9Kje+dxEv7jbtsPuz70gguva0
+	 QWGnrDqPWwFmiiFEDmpTDA853/fDaSmBbaOLPGe7i/3QHE9ij70Pk5R5nnaDx3MuRrMIV
+	 lvMRlYVzS1rkFgjWOAg56UsXljTtn06n6DPsHzVaW/Yml3Kl8VVCXQ0JAYGUURUwI7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkmaS7kB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9zz9F8R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAD58606A33A
-	for <linux-fscrypt@vger.kernel.org>; Mon,  7 Dec 2026 01:06:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFCA9606A31F;
+	Mon,  7 Dec 2026 01:41:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkmaS7kB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7FAE1F00A07;
-	Mon,  7 Dec 2026 01:06:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9zz9F8R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C5401F00A10;
+	Mon,  7 Dec 2026 01:41:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796605600;
-	bh=r1K21ZP+UW/wp1/TmFA2ccH7whVyveK0dvpjDb0ur6M=;
+	s=k20260515; t=1796607682;
+	bh=TYsHs0rQeAoaka4Mg5u/pxEFfJmheNsF7lXt2wILrC0=;
 	h=From:To:Cc:Subject:Date;
-	b=jkmaS7kBovYsf2PnAUptOmItQn/r07yjs4iNXlLQxjT8A+r8sLi2Q7QzLx/x4a+XH
-	 vSya094OlVV0PncDjVP3ww7cYbpY5V0HdKvA4gbnyN0AMejBX3XWnUvLjkPu9mKLeL
-	 aHtkfD0QQ9XIVKv4OtHNqW/OEnZqnFguh4ConndqfAk7XgFmQfNCsk+ncu+Zr/T7fF
-	 +Y7MPiBQsGzQ2Ol6bP8hIft9NAkRPlRFsoAVTr56izcosfuHc2Y1vPFQDfJHi1rMW1
-	 wIF2wx0YoOUNCm9yVLMm/Nl1YJU+o6vfmgdS90ZAvmW4kcvMEywfvDrL3UjCfOoVEg
-	 UpJzLGo8zEdDQ==
+	b=U9zz9F8Ryb/HIympooRPWMEP+vq75HFoc91yGK8TryIq0rdw7Z+2MXAyRkaoRKW4s
+	 y5UE4VvabktXXoFb+OL3XAO3Aw9c4AaJfwl6ZS1/oMY9/+n6HnBz2YeYEVb+4yFRSu
+	 EmGLR5xk3ZKeouh20xY459Mn/800scEDvFZeQ2Ng304+6S3HwW2oYZeEUDfA/pRbsH
+	 +0OEZon8jMztHUxXmpF97g2Zob2XdcsuINtCwFuXexf45he4wuuP5yi3Lw896TiOc/
+	 8qOh4kzTjZ8EL3IxXW+/f6BbkDe9Y1RHr/Z1idI5qNd4aHDlhJXzWIKAM9qpJgRuph
+	 DH5WdFdWSvUnw==
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-fscrypt@vger.kernel.org
-Cc: Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH] fscrypt: Defensively check max_len in fscrypt_prepare_symlink()
-Date: Sun,  6 Dec 2026 17:06:21 -0800
-Message-ID: <20261207010621.56465-1-ebiggers@kernel.org>
+Cc: linux-ext4@vger.kernel.org,
+	linux-f2fs-devel@lists.sourceforge.net,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH] fscrypt: Don't allow test_dummy_encryption to create v1 casefolded dirs
+Date: Sun,  6 Dec 2026 17:40:39 -0800
+Message-ID: <20261207014039.68041-1-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc0.2.g460126620f
 X-Mailing-List: linux-fscrypt@vger.kernel.org
 List-Id: <linux-fscrypt.vger.kernel.org>
@@ -57,30 +59,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In fscrypt_prepare_symlink(), there would be an integer underflow if a
-filesystem passed max_len < sizeof(struct fscrypt_symlink_data) + 1,
-i.e. max_len < 3.  All current callers pass at least 1024, so this
-cannot happen today.  Nevertheless, defensively check for this case.
-(Or rather <= 3, since symlink targets cannot be empty.)
+Directories that are encrypted with a v1 encryption policy cannot be
+casefolded.
 
+Normally, that's already enforced:
+
+- FS_IOC_SET_ENCRYPTION_POLICY fails if it's used to try to set a v1
+  encryption policy on a casefolded directory.
+
+- FS_IOC_SETFLAGS fails if it's used to try to enable casefolding on a
+  directory encrypted with a v1 encryption policy.
+
+However, the "test_dummy_encryption=v1" mount option bypasses the above
+checks.  With test_dummy_encryption, all new files, directories, and
+symlinks on the filesystem get automatically encrypted using the test
+dummy policy.  If a subdirectory is created in a pre-existing
+unencrypted casefolded directory, the resulting subdirectory inherits
+both the casefolded flag and the test dummy v1 policy.
+
+That makes the 'WARN_ON_ONCE(!ci->ci_dirhash_key_initialized);' in
+fscrypt_fname_siphash() reachable.  (SipHash is also done with an
+all-zeroes key instead of a key derived from the test dummy key.)
+
+Of course, this only matters if the test_dummy_encryption mount option
+is used.  That option is only for testing and isn't used in production.
+
+Nevertheless, fix it by rejecting this combination in
+fscrypt_prepare_new_inode().
+
+Fixes: aa408f835d02 ("fscrypt: derive dirhash key for casefolded directories")
 Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
- fs/crypto/hooks.c | 2 ++
- 1 file changed, 2 insertions(+)
+ fs/crypto/keysetup.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/fs/crypto/hooks.c b/fs/crypto/hooks.c
-index 6f73cc091786b..4f1fe64474393 100644
---- a/fs/crypto/hooks.c
-+++ b/fs/crypto/hooks.c
-@@ -278,6 +278,8 @@ int fscrypt_prepare_symlink(struct inode *dir, const char *target,
- 	 * counting it (even though it is meaningless for ciphertext) is simpler
- 	 * for now since filesystems will assume it is there and subtract it.
- 	 */
-+	if (max_len <= sizeof(struct fscrypt_symlink_data) + 1)
-+		return -ENAMETOOLONG;
- 	if (!__fscrypt_fname_encrypted_size(policy, len,
- 					    max_len - sizeof(struct fscrypt_symlink_data) - 1,
- 					    &disk_link->len))
+diff --git a/fs/crypto/keysetup.c b/fs/crypto/keysetup.c
+index 1b64eb12ea3e4..37ca45f27c553 100644
+--- a/fs/crypto/keysetup.c
++++ b/fs/crypto/keysetup.c
+@@ -754,6 +754,7 @@ int fscrypt_prepare_new_inode(struct inode *dir, struct inode *inode,
+ {
+ 	const union fscrypt_policy *policy;
+ 	u8 nonce[FSCRYPT_FILE_NONCE_SIZE];
++	bool need_dirhash_key;
+ 
+ 	policy = fscrypt_policy_to_inherit(dir);
+ 	if (policy == NULL)
+@@ -776,12 +777,24 @@ int fscrypt_prepare_new_inode(struct inode *dir, struct inode *inode,
+ 	    !S_ISLNK(inode->i_mode))
+ 		return 0;
+ 
++	need_dirhash_key = IS_CASEFOLDED(dir) && S_ISDIR(inode->i_mode);
++
++	if (need_dirhash_key && policy->version == FSCRYPT_POLICY_V1) {
++		/*
++		 * Normally this case was already rejected.  However,
++		 * "test_dummy_encryption=v1" bypasses the normal checks.
++		 */
++		fscrypt_warn(
++			dir,
++			"v1 policies can't be used on casefolded directories");
++		return -EINVAL;
++	}
++
+ 	*encrypt_ret = true;
+ 
+ 	get_random_bytes(nonce, FSCRYPT_FILE_NONCE_SIZE);
+ 	return fscrypt_setup_encryption_info(inode, policy, nonce,
+-					     IS_CASEFOLDED(dir) &&
+-					     S_ISDIR(inode->i_mode));
++					     need_dirhash_key);
+ }
+ EXPORT_SYMBOL_GPL(fscrypt_prepare_new_inode);
+ 
 
 base-commit: 922335a27f332d2576a08c8befa17643b3521050
 -- 
