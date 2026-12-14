@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797216023;
-	b=rEWIO7+E5uppUDe1lhJZul+hZI165sxAP2+g7cLBcgwCSvS7ArI1n8RB9RK/oeF7t8g2
-	 Zk0dV7WM8zt4JpPcUCYvBLPRLtDLVmeCa0XWJqw25uEoscN3SLnk0tbl4iMZzEOLhtcBH
-	 rYZnF3l4IRcyrSfXWur/14dEPZL4RqfqwtsVSO8HRt8pxBtifVl8/L1ikk0V2QFThQpk0
-	 Bk7Mph22jgCC6vqV7zphHXM3+yRmClfN2H2YXE9JaqO1kRw0UPrlag51gaD+Ou0CFMLm8
-	 s5d+VmxN+GV91vYJhVjl86obetjUY7IIhf1iodqxBmetNTLckRRYVC2yURn8aaewKkg==
+	t=1797216097;
+	b=qiHrPnMqfQ/23FPdKjur+lYatvsvF96bCMXtaOlMJ6/pcCzK09D8sYhkvH5LwuG3RLJE
+	 taJoL4iGfH0ZDyzT0je+e0PXBH96UDMYMzdwh9M6EgQ01x7t9MgLXybS9L8EIfcALu34R
+	 bwqyiV5znwgQzQcHsJqi4xx0drquLY61aSp3oUfika/g4thzixLjsXmcRfpfJDG7+9fb5
+	 s0QFPnHDU5vR/THkC38WZCYk7ZD/WqgM4G7DJPthMGlpQCrk+TmTqtX+Bg9EmBnyP9eah
+	 L6Fy+fo1GFMZnkqyW6a+6HlX8ZMhKTd0oN3qim+dDBuasQNmMSw6oxmxLqSf+82rn3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797216023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797216097;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=gns7bGrp0ym2dCGwI1awrfWv7TnCSmAzdRdl+DB1Ymk=;
-	b=HR93AblQ/AZ9A9oEypkWwt/awBKgIz8AHh1+ji+iGb2YRFwLQ6NQwjR260aTzL1wjsLw
-	 EN/fVVilXMR+qqP4XeW2SVn9NMK1+WjDL+S3jqR4Fd9uitJKibLJFWUdXKJUOPkDDr0jM
-	 TCjZYcWB8L+Cfd/dXaJ4VHsCXabqzv9OaDGGwKjyDWuDso+RtEuepJqYQV/jASgKBmcPK
-	 8nO6cS2nqL2iR2FVH4dF29inv62KuRY8pK2JX5NhKiYp25Gq0T954Ke8Mhe9elu5yGtQp
-	 Zzij9H0Vo1K5LwqeBBAoOmgVJmG+YJINDqCFxRODMgyeefzwpYMeaN7S0aFAmT8wt4g==
+	bh=6RovxjTB1458tFefWSWz5gBG4FEsUJa0GangR4JN/x4=;
+	b=yK10IMdG/lr+paHjMzPNmsTJXCi3mKTEIQq7s2L2Fpw395Q/olOPtR3Ru5zOkzC06LS1
+	 uHMxfG0/cPeVXYcexKSoKYkbDs3QbvMaiU2APn0YWdEOc+Db+QhmMbKl04cquqwR2Sygc
+	 YbGRc4kJLd0xSw36zhvLNBenlpY0WiTHeyJbQ5L+SvWrmireCePDDcfTtKnUAy+bigKfj
+	 gjFJWY0EfKdjO0EO7wR9Z/jGusZPvBu/gq4kIb2qjL+01svQRF/uHfuIjsFXOuqFXszQo
+	 9qHHGtlQz/nsPbfhO9fQpgAahWYBSZBMOID7oFPtnxEp0X0q6fAtctBkKmlVPUKx6yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYamrHOl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bc1EegKP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7439606A31D;
-	Mon, 14 Dec 2026 02:40:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D163606A31D;
+	Mon, 14 Dec 2026 02:41:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYamrHOl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10C101F00936;
-	Mon, 14 Dec 2026 02:40:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bc1EegKP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 292121F01564;
+	Mon, 14 Dec 2026 02:41:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797216023;
-	bh=gns7bGrp0ym2dCGwI1awrfWv7TnCSmAzdRdl+DB1Ymk=;
+	s=k20260515; t=1797216097;
+	bh=6RovxjTB1458tFefWSWz5gBG4FEsUJa0GangR4JN/x4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IYamrHOl8y42JO9RiTVPCCt+OlYOxyLHhGQQ5sVrips79p1Q2q5zWKHr0OOQX/PE3
-	 sKblRXiufJoe0pzB3jQe+0QWzxUeT5V3wkQvGOtZ5wRBsMzjmba/lVC/ZWBbfUFyd7
-	 FD8ImUG1FqNgdd+swBelcOWlb9/lA0W9Oi4FxSPyMNWmXiOMrZk0iXQzwe3Tqgp/Gb
-	 iynwZEy8nGEHum357J38N1SzDA7aAlFOg2VNfDVd3T+ibximNvxowaRCE24qTahQR3
-	 oEjkWv1jPiUUQBHxefnmog2N4mPPtQjqsstixhvXCbHzSeRRZyA/S+AERU4a3A8Q+G
-	 dpYXDkUOVUcpA==
-Message-ID: <sashiko-outbox-267688@kernel.org>
+	b=bc1EegKP4aVc0fBFpJ5ESwMD8xq0EkPpOYxmn0PRFcm2w0XjHOiTP/ohcEVSJpHcZ
+	 F85ZL1MyQieADuWrVyZhZCLS6Wv70dqO7w6eD7EXIWGcOQaoVUjDTsmrFeR3Po+QIQ
+	 +tbRqTuQLOAXUQZZd2fYuZApTqRXVbsiJe1ul8zTv65MuzR1VW2owQ2cv1VyINBhi6
+	 cwHketzOBXPmKOROUF29ghMb1U0RekoLylAbvqLUlvCq+d3aI41W1XkrL1eJX7l5uX
+	 2Rv59QKS2sqleUsoXJDJBlGBvwkk7LzlT9xl1U4r/ljdUfOc1b1eMpXVJ7yM8lb9rB
+	 rzdhe4qnouPqg==
+Message-ID: <sashiko-outbox-267691@kernel.org>
 From: sashiko-bot@kernel.org
 Subject: Re: [PATCH 1/5] blk-crypto: Use RCU and hlist_nulls for keyslot
  lookups
@@ -61,24 +61,24 @@ List-Unsubscribe: <mailto:linux-fscrypt+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fscrypt+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 02:40:22 +0000
+Date: Mon, 14 Dec 2026 02:41:36 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] blk-crypto: hardware keyslot not evicted on keyslot_program()
-  failure
-- [Medium] blk-crypto: false sharing between hot lookup fields and locks
-  in profile
+- [Medium] blk-crypto: stale hardware key left un-evicted on
+  keyslot_program() failure
+- [Medium] blk-crypto: cacheline false sharing in struct
+  blk_crypto_profile
 --
 
-commit 55beb93f936a3c43daae682b5cad1e708056631b
+commit 198a9557155ec5a7e41b1ea8fca312c542864c5b
 Author: Eric Biggers <ebiggers@kernel.org>
 
 blk-crypto: Use RCU and hlist_nulls for keyslot lookups
 
-This commit converts blk-crypto keyslot lookups to be lockless using RCU
-and hlist_nulls, and replaces profile->lock with a mutex for serializing
-driver callbacks and hash table updates.
+This commit makes keyslot lookups lockless using RCU and hlist_nulls,
+converting profile->lock into a mutex for driver callbacks and hash table
+updates, and unlinking recycled keyslots before calling keyslot_program().
 
 > diff --git a/block/blk-crypto-profile.c b/block/blk-crypto-profile.c
 > index 53126c091b0be..acf392d9a3373 100644
@@ -136,23 +136,23 @@ ot,
 >  	}
 
 [Severity: Medium]
-Can this leave a displaced key resident in hardware after
-blk_crypto_evict_key() returns success?
+Can this leave a stale key in hardware when keyslot_program() fails on a
+recycled slot?
 
-When a recycled idle slot is unlinked and cleared before
-keyslot_program(), a driver that fails without wiping the slot (such as
-qcom_ice_program_key() failing in qcom_scm_ice_set_key()) leaves the
-previous key in hardware.
+Previously, slot->key stayed in slot_hashtable on failure so a later
+blk_crypto_evict_key() still found the slot and called keyslot_evict().
+Now slot->key is cleared and unhashed beforehand, so
+__blk_crypto_evict_key() returns 0 without evicting the old key.
 
-Because the slot is returned to idle_slots with slot->key set to NULL, a
-later __blk_crypto_evict_key() for the displaced key will not find it in
-slot_hashtable and will return 0 without calling keyslot_evict(), breaking
-hardware key zeroization until that slot is overwritten or reset.
+Hardware drivers do not wipe the slot on error; for example,
+qcom_ice_program_wrapped_key() returns on qcom_scm_ice_set_key() failure
+without calling qcom_scm_ice_invalidate_key().  That leaves stale key
+material in hardware, breaking the blk_crypto_evict_key() guarantee.
 
-Calling profile->ll_ops.keyslot_evict() on the failure path would close
-this gap, though blk_crypto_fallback_evict_keyslot() would need to handle
-an already-evicted slot since blk_crypto_fallback_keyslot_program()
-already evicts on error.
+Requiring keyslot_program() implementations to wipe the slot on failure,
+or calling keyslot_evict() for the previous key when programming fails
+(accounting for blk_crypto_fallback already evicting on error), would
+preserve the eviction guarantee.
 
 [ ... ]
 
@@ -193,25 +193,23 @@ o-profile.h
 >  	/* Per-keyslot data */
 
 [Severity: Medium]
-Does shrinking profile->lock from an rw_semaphore to a mutex introduce
-cacheline false sharing between the hot lookup fields and the locks?
+Does shrinking lock from struct rw_semaphore to struct mutex introduce
+cacheline false sharing with the read-mostly lookup fields?
 
-On 64-bit SMP without lock debugging, this shifts trailing fields down by
-8 bytes, pulling idle_slots_wait_queue.lock into the same cacheline as
-num_slots and lock, and pulling slots into the same cacheline as
-idle_slots, idle_slots_lock, slot_hashtable, and log_slot_ht_size.
+On 64-bit SMP, the 8-byte smaller mutex shifts idle_slots_wait_queue.lock
+into the same 64-byte cacheline as num_slots.  blk_crypto_put_keyslot()
+unconditionally calls wake_up() on every 1->0 transition, acquiring
+wq_head->lock even with no waiters and bouncing num_slots across CPUs.
 
-Every 1 -> 0 reference transition in blk_crypto_put_keyslot() dirties
-idle_slots, idle_slots_lock, and idle_slots_wait_queue.lock (via
-wake_up()), invalidating those cachelines for concurrent active-key RCU
-readers in blk_crypto_find_and_grab_keyslot() and blk_crypto_keyslot_index(=
-).
+The shift also pulls slots (read on every encrypted I/O via
+blk_crypto_keyslot_index()) into the same cacheline as idle_slots,
+idle_slots_lock, slot_hashtable, and log_slot_ht_size.  On multi-core
+workloads with concurrent 0<->1 transitions, both lookup cachelines bounce.
 
-Grouping the read-only lookup fields (num_slots, slot_hashtable,
-log_slot_ht_size, slots) into a separate cacheline from the locks and
-idle_slots would avoid cross-CPU cacheline bouncing on the lockless fast
-path.
+Grouping num_slots, slot_hashtable, log_slot_ht_size, and slots together
+and separating them from the mutable locks, waitqueue, and idle_slots list
+would avoid this false sharing.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214022608.7238=
-5-1-ebiggers@kernel.org?part=3D1
+5-2-ebiggers@kernel.org?part=3D1
