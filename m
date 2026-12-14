@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797216289;
-	b=4wquHBwZd4JmFCjroORAW++5ZhDxW6UhyuDXm9Y0FPrFtQr7uRO7V78RuYIoZnnIdVGQ
-	 K9tpq7iKomZJnsv052hFlDJA+m7CCIrfY7fyLpNr/s0nqzSlhn0j9zAWJyHHxBRpt5b+i
-	 NwtXtDk65b6brM0WFc1h7WpJpjvLnJDvRXILcSwdC5T8cq7F25yu510aBGmXq8z5KBKvm
-	 EtWCxGh6rFQdjrZ7rcSoo6dPIYz2oPgn1yvtu0BugI3N38isfeuHIlv0sK2qODYyQ2/BL
-	 KGTHtt8i6+NRTPxFJCPB+mVNTz1X8o1BhG/qhCNeiKa7ORrHgnIbz3oJlZaB3TcTcWg==
+	t=1797216364;
+	b=4exbwwbTCnb91oQ/tBz56HMd7v3dbSYFdAzUVNEx01bXXReEbtA1RUeDFq27qbVPBBpm
+	 qPYWZtoW5QBGXjRaVUg6vSd6A/Hup013gne6sv23NS9i9KmAfVo0AAo2JG3+TAaUgS++B
+	 BPk8nW+D2OCybE+rquQZVDYO3lFMAN7fQtITLVxNpvQg71J9a/5L1WVE5K+qSzNzJgvTZ
+	 zr9j/2cr42Wwmf4qT+KdSgjHJ8qngXHsUEBfJqcPFdMSMJgIbotA0FwJFk3csAb4V17sp
+	 nxGOpkPxnA01ki4bN5TCFxP3fPJaxCiAeVAKz8sTf08bJLu0tWgWeRoGInD7IE5ZhbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797216289;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797216364;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=3ooOPnEpwSzpXNfHj12WRnHCyaHl3lvFrwIN5WFCMpQ=;
-	b=2Xka1bm2TiBo0OmWTPNFFC6QfHZuT9jq7De5vtOpWBPI7iitgXNIBWHAW8WqAl8ids6o
-	 tCCzsr9qtxFfZ9fLHL118aUcRLKCm9O10SACBHSvqQefwJrXawFXcBqryVXN2DAJcuWtT
-	 UhXi/qMd73EdqqvsigEz94Q3LDia2WrtWv3nA9KotodCGEvONlE6p8QPnWPwoJLivPU2U
-	 2gI9/vOahnsRfnQhB2wBCD+L8YkjmikSq4RTH/iVwo7BMJoX7SwilplWUQSxgmSIH73vI
-	 iXNbZpVmu656Qn4uXtzUYUaNU8eOTxoswsOA3MBBbCwuDakIJxv2iaKXfG8yRfmb0dA==
+	bh=n4acXarVOkyfpBIhCBJ5XDLDP7Vk44xs2zFHf9PKuPA=;
+	b=vRZUGGCI67dmlcExQKofa3VQPJdz90xUP46oheKw2g3b6bead24Po3UUqn2b+AZjCePM
+	 /bVH/GC7oMk2UBTGpWT2r+1AyHDXQ/Qd6fYqstOnmzEkbZ9M92AIe4MldLgAkZfbhOKo6
+	 wcd6TqkMAU+yV5Q/o7U/ip2DUsI2yIG6x7oEKvqu+TZVBj1IcCFpfFQc5UVLl6mBVqqqH
+	 WpIgeZUgmwM6LDxCC8Tlg8bq6CpKYwfldREOY+m7XIzQ5S0B4orwTMLyctN7U4E36TNTZ
+	 TWZhWBtdtMEBvBXqhO1K5qsyYtvEsqhQRsfpTr5ConsKPGbBAi6SE9lsB6q9k/LyrYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G11pFJ7J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EKjN7cAN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7A4606A31D;
-	Mon, 14 Dec 2026 02:44:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0035C606A31D;
+	Mon, 14 Dec 2026 02:46:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G11pFJ7J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 174121F00936;
-	Mon, 14 Dec 2026 02:44:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EKjN7cAN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 612A21F00936;
+	Mon, 14 Dec 2026 02:46:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797216289;
-	bh=3ooOPnEpwSzpXNfHj12WRnHCyaHl3lvFrwIN5WFCMpQ=;
+	s=k20260515; t=1797216363;
+	bh=n4acXarVOkyfpBIhCBJ5XDLDP7Vk44xs2zFHf9PKuPA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=G11pFJ7JHP5InXQb5yG/bJjWBGYjJhaHMl3EZdtvSNHiLBmwWEyen+vyTC35GabZs
-	 riDrqy6XqfcUPTBVVdKgbzBrpRwIrmTZJHoixJhIXkMcarfbHs5QBwvnZMMhvK3182
-	 we0idpR2GVY5I1OASwrCy9hLhvb8bSgu83VeSdou0zmaeriO11JbchsP5F23mOXnMc
-	 K279N+FlzKqNQd2VAwAHREOXErBL4P8Ce3Mz6nBdNumxrKajtwjitjDDzm1bcdMlKu
-	 PHv9yh6tZJlXM+iFMKNCbuCz+U+PVHBvV9ux4YNAOpr75XnJeBf9JK6hnB7T4Rd2QQ
-	 7AelyKKLHDzOQ==
-Message-ID: <sashiko-outbox-267697@kernel.org>
+	b=EKjN7cANj2EBGmTkCN93L02dhuMNSUyfLkCx0doyc9UIDxrW5PU0x/gb3+7VO5mqb
+	 PqUNeHWe3XxotR549huEDhxTIM3CrBbb/svuydGb7WyIgc6biNmN5rqz4VE3foRTrx
+	 P8a5M3zhuuKQsfm5A4ERZIDQ1q3Lul4pI8OEBwPJPe1t/J8D19VMVA00+q97vzpwcn
+	 AyvtlBAtoUjvMvxdKl9jSSEsXgYMN6gn2Rucp08F6DO84aDLMKoRRLtLHx5Jqgic9q
+	 uatcSmLM9HlAGpf1jskT8m1S9cGKaGSBao7s2DFgIJ5A4oCE2AgUpOaOFY7y66O1iV
+	 ywwkgp1u82BWg==
+Message-ID: <sashiko-outbox-267699@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/5] blk-crypto-fallback: Pass flags=0 to
- skcipher_request_set_callback()
+Subject: Re: [f2fs-dev] [PATCH 4/5] blk-crypto-fallback: Selectively avoid
+ the kworker for decryption
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Eric Biggers" <ebiggers@kernel.org>, "Jens Axboe" <axboe@kernel.dk>
-Cc: linux-fscrypt@vger.kernel.org, linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261214022608.72385-4-ebiggers@kernel.org>
+To: "Eric Biggers via Linux-f2fs-devel" <linux-f2fs-devel@lists.sourceforge.net>, "Jens
+ Axboe" <axboe@kernel.dk>
+Cc: "Eric Biggers" <ebiggers@kernel.org>, linux-fscrypt@vger.kernel.org, linux-ext4@vger.kernel.org, tytso@mit.edu
+In-Reply-To: <20261214022608.72385-5-ebiggers@kernel.org>
 References: <20261214022608.72385-1-ebiggers@kernel.org>
- <20261214022608.72385-4-ebiggers@kernel.org>
+ <20261214022608.72385-5-ebiggers@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-fscrypt@vger.kernel.org
@@ -61,70 +62,105 @@ List-Unsubscribe: <mailto:linux-fscrypt+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fscrypt+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 02:44:48 +0000
+Date: Mon, 14 Dec 2026 02:46:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] blk-crypto: GFP_ATOMIC IV copy alloc in fallback
-  encrypt/decrypt
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] blk-crypto-fallback: unbounded inline decryption bursts in
+  BLOCK_SOFTIRQ
+- [Medium] blk-crypto-fallback: inline decrypt under spin_lock_irqsave
+  on PREEMPT_RT
+- [Low] blk-crypto-fallback: outdated workqueue-only note in
+  inline-encryption.rst
 --
 
-commit 6de30a4ffe100d3854be4cf2fb53a8d3d49065c3
+commit 49f28f715e6b80480dbae0d29be8808bc46e7032
 Author: Eric Biggers <ebiggers@kernel.org>
 
-blk-crypto-fallback: Pass flags=3D0 to skcipher_request_set_callback()
+blk-crypto-fallback: Selectively avoid the kworker for decryption
 
-This commit clears CRYPTO_TFM_REQ_MAY_BACKLOG and CRYPTO_TFM_REQ_MAY_SLEEP
-from the skcipher callback flags in __blk_crypto_fallback_encrypt_bio() and
-__blk_crypto_fallback_decrypt_bio().
+This commit changes blk_crypto_fallback_decrypt_endio() to decrypt small
+read bios inline or via system_bh_wq instead of always deferring them to
+blk_crypto_wq.
 
 > diff --git a/block/blk-crypto-fallback.c b/block/blk-crypto-fallback.c
-> index 12e0b487e23ab..5e0dd74a23a80 100644
+> index 604661536f62d..27f6abb78836d 100644
 > --- a/block/blk-crypto-fallback.c
 > +++ b/block/blk-crypto-fallback.c
-> @@ -253,9 +253,7 @@ static void __blk_crypto_fallback_encrypt_bio(struct =
-bio *src_bio,
->  	struct bio *enc_bio;
->  	unsigned int i;
-> =20
-> -	skcipher_request_set_callback(ciph_req,
-> -			CRYPTO_TFM_REQ_MAY_BACKLOG | CRYPTO_TFM_REQ_MAY_SLEEP,
-> -			NULL, NULL);
-> +	skcipher_request_set_callback(ciph_req, 0, NULL, NULL);
-> =20
->  	memcpy(curr_dun, bc->bc_dun, sizeof(curr_dun));
->  	sg_init_table(&src, 1);
-> @@ -382,9 +380,7 @@ static blk_status_t __blk_crypto_fallback_decrypt_bio=
-(struct bio *bio,
->  	const int data_unit_size =3D bc->bc_key->crypto_cfg.data_unit_size;
->  	unsigned int i;
-> =20
-> -	skcipher_request_set_callback(ciph_req,
-> -			CRYPTO_TFM_REQ_MAY_BACKLOG | CRYPTO_TFM_REQ_MAY_SLEEP,
-> -			NULL, NULL);
-> +	skcipher_request_set_callback(ciph_req, 0, NULL, NULL);
-> =20
->  	memcpy(curr_dun, bc->bc_dun, sizeof(curr_dun));
->  	sg_init_table(&sg, 1);
+
+[ ... ]
+
+> @@ -438,31 +467,130 @@ static void blk_crypto_fallback_decrypt_bio(struct=
+ work_struct *work)
+
+[ ... ]
+
+>  /**
+> - * blk_crypto_fallback_decrypt_endio - queue bio for fallback decryption
+> + * blk_crypto_fallback_decrypt_endio - decrypt bio or queue for decrypti=
+on
+>   *
+> - * @bio: the bio to queue
+> + * @bio: the bio to decrypt
+>   *
+> - * Restore bi_private and bi_end_io, and queue the bio for decryption in=
+to a
+> - * workqueue, since this function will be called from an atomic context.
+> + * Restore bi_private and bi_end_io, then decrypt the bio (either inline=
+ or
+> + * deferred to a softirq or a kworker, depending on various conditions).
+>   */
+
+[Severity: Low]
+Should Documentation/block/inline-encryption.rst be updated as well?  The
+blk-crypto-fallback section still states "Decryption happens from a
+workqueue, as it may sleep.", which no longer matches the new inline and
+softirq decryption paths.
+
+[ ... ]
+
+> +	if (bytes <=3D BLK_CRYPTO_BH_MAX_BYTES && !need_resched()) {
+> +		int cpu;
+> +		local_t *queued;
+> +
+> +		/*
+> +		 * If not in hardirq context and hardirqs are enabled, then just
+> +		 * decrypt inline.  If the block layer completes a lot of
+> +		 * consecutive bios in softirq, we're still limited by
+> +		 * !need_resched() above.
+> +		 */
+> +		if (!in_hardirq() && !irqs_disabled()) {
+> +			blk_crypto_fallback_decrypt_bio_atomic(f_ctx);
+> +			return;
+> +		}
 
 [Severity: Medium]
-Can clearing CRYPTO_TFM_REQ_MAY_SLEEP here cause skcipher_copy_iv() to fail
-with -ENOMEM under memory pressure?
+Can high queue-depth bursts of small reads completing in BLOCK_SOFTIRQ
+decrypt unboundedly inline on one CPU?
 
-union blk_crypto_iv has no alignment attribute, so stack iv only gets
-natural __le64 alignment (8 bytes on 64-bit, 4 bytes on 32-bit x86).  When
-iv.bytes fails cra_alignmask, skcipher_walk_first() -> skcipher_copy_iv()
-now allocates with GFP_ATOMIC instead of GFP_KERNEL.
+Unlike system_bh_wq, this branch has no per-CPU byte cap, and
+blk_complete_reqs() drains all pending completions in an unbounded loop.  If
+no runnable task on the completing CPU sets TIF_NEED_RESCHED (for example,
+when the submitter runs on another CPU), need_resched() stays false.
 
-This happens with synchronous drivers requiring 16-byte alignment (such as
-cbc-aes-padlock) or generic xts(aes) on 32-bit x86, where xts_create()
-requires 8-byte alignment.  Under memory pressure, kmalloc() failing per
-data unit turns into BLK_STS_IOERR in both paths.
+On a single-hardware-queue device, a full burst of <=3D 16 KiB reads is then
+decrypted serially on one CPU instead of spilling to blk_crypto_wq, reducing
+multi-CPU decryption throughput and delaying other softirqs on that CPU.
 
-This also means the commit message's claim that no memory allocations occur
-here does not hold.  Adding __aligned(MAX_CIPHER_ALIGNMASK + 1) to union
-blk_crypto_iv would eliminate the skcipher_copy_iv() allocation altogether.
+[Severity: Medium]
+Will this run inline decryption while holding a driver queue lock on
+CONFIG_PREEMPT_RT?
+
+On CONFIG_PREEMPT_RT, virtblk_done() runs in a threaded IRQ (in_hardirq() is
+false) holding spin_lock_irqsave(&vblk->vqs[qid].lock, flags), which leaves
+irqs_disabled() false.  Since blk_mq_complete_need_ipi() returns false under
+force_irqthreads(), completions run synchronously inside that lock.
+
+Consecutive <=3D 16 KiB completions then run software decryption with
+vblk->vqs[qid].lock held and virtqueue callbacks disabled, blocking
+concurrent submissions in virtio_queue_rq() and delaying stopped-queue
+restarts.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214022608.7238=
-5-2-ebiggers@kernel.org?part=3D3
+5-1-ebiggers@kernel.org?part=3D4
