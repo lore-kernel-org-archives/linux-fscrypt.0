@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797314341;
-	b=hDkAZhHZ7c3XDpfUxOpvCKUBuZHa9J19GBX/B9hRyuKDTyHrykjEYUE6LbdNj6sETfz0
-	 2q5cbrLLp0Yeh4iahqXIpcyHG41p6cP0RRX4Mh/IlyeU6r6a8IuDb7BINORDprvNqwK36
-	 o701F0lTTmsbVvjIv7YKXlJrMpAWFH/DRvETGf6wXMd8nhwBX2Qil5u8D9bN4lrvEbPXP
-	 q9pu5nCbpRGkLg6hJButCvop0bRn2pcTfiz5shXcPFPE7SyYfqKtJ2aDJkYM30CjF7yXH
-	 tFzUgAIIw1Bir4nFJGAgxKR5G4+aBg/7Hlv4FDFqm9UHSKEVjw0hVMw960O01VpEStA==
+	t=1797314841;
+	b=BxGLq3sfZzEAT5WBTHLDaPzit0n6eTGL8SqQ6a7VRpuFgsmpEv0CSii7GGWsroUMvW3/
+	 Ikd258qyHT4F3Dvi7Tnw8BH0IHI36rGZDYjRDCJELJCXd29VevenIcCvs15NqZimEPWqu
+	 xCstDKyOpW+mW/0+dR596LuvRFzneHg43cgH7JwSTPBOdgxc7TgOcW3R3d2WxelWZ65Dc
+	 mNIFkO1Nl43y/qbExJTPuw6meO4YHUVldNkiLzcrPmEvASYxZeO9MjWuvk3Yrd0GzZhuV
+	 9e5Zdpa0FY5hoC/PbdCi0pm4eNu1VOhHeVtxleYnmco8V/oXkZ5gnBFacVAq7QY0KoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797314341;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797314841;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/glXI4k7S6UWfNmV56p2VcwW3R+hwq0rQtKhFLnownY=;
-	b=11XAupFqbu0vZ3OGayH2FOq57QbG+53IWkm4CgVMZkJfrqMJEiay3xLXgyKO3IUEQAKK
-	 I97RBqmZOgwVP8D4YqQwf45CgLhE6zgc+juLAq2ZoAGrk4J8Q2qPJsxOrEiqgJADm7HS9
-	 eszuc2HCMlfl69vR6CzHjHgcnMxbPJuEDOTmMs4/7+PQn4F9IOVCG/Njxr+rxm43/PuLJ
-	 KyEgFSzhdtNNctzHRwBSyYMctuasmRaJm/J4R+YdpyIS+kNP3Fe2x9V0BZ/Uip19VJCCl
-	 XptTLnhMikFc4ClnPwdO6Rjy0+FT9T96RvpB2YThGyivrTcbJlinjbf+MBDfjSfxbHA==
+	bh=y1MTVggygc02w4IyinlBlrote3t/PPk82LJvh1evevM=;
+	b=F5ziSfHpOfVzebkTgPpKKeuGxkdu5sxIlaZ0YBDLl3MXJMLaFcJohqfn7DtBXkQrhXuv
+	 iXcxo6bAFe1UdOJyGOQZNS2+NAeSJWzVZIeK6t6l82dnwx3ICI4LvbGLg1LmfYDXr+RA8
+	 d8duZ5SE3IlLKC6lgShbAem+GLnjePZYwCoqhJJ0fz8QSLrp82MCPiAQnQA3vnzPKhqi5
+	 QxB+V54/gahk9z1mxVStWU65nXq/BbJ2ibTeT2XsvHLXHAMemohylLyYZFrTdqtkF235e
+	 LiSXTGVegmwJHVTprplqCWKJAIaG4oqrxd/kNsNc1MDgGZcdTK61YWxvxRF+zVUzeDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ch4h4ZXQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsfTsnav;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EDB2606A31D;
-	Tue, 15 Dec 2026 05:59:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B059606A339;
+	Tue, 15 Dec 2026 06:07:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ch4h4ZXQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9385C1F00936;
-	Tue, 15 Dec 2026 05:59:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsfTsnav
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8CCC1F01566;
+	Tue, 15 Dec 2026 06:07:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797314340;
-	bh=/glXI4k7S6UWfNmV56p2VcwW3R+hwq0rQtKhFLnownY=;
+	s=k20260515; t=1797314841;
+	bh=y1MTVggygc02w4IyinlBlrote3t/PPk82LJvh1evevM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ch4h4ZXQBmBo/ouVDDIsYCMQB7eZUB9AaIYI64AuuJee072KoRXSDQb5TAB2ildGp
-	 sOMPkWkBDXO4zvWhwjAEpIL/cA47dvZzM9DO5M7nzc4pufyNInaNRUTwIU9Qpd5FSE
-	 WpdsESz/RDFCL6EtOFnOfvoOnpx2JZqsnm6wA7MFQwkiijC79I0xGNfVSJZKEyMaJT
-	 9I5q1EgOUv3C5MSAbyB2cUSdH83H6PkXU9l+1cKOD6133OQ231huTJlkaeqrf9TRGu
-	 NRcnqVXrvkKqCrxjG4oM9o3PMJQo+DWDVb0YHPNTyYC0gQY2OUIy40HvOcPkmbaExE
-	 o+EsjJheT3mcA==
-Date: Mon, 14 Dec 2026 21:58:59 -0800
+	b=AsfTsnavy/1wfeNEXLloZtRHwWg5/gs+IKDUlY1ei7xajVHZ5l4jtsFQd2WxVWTWx
+	 RPJM4jQGqP8j8TRnaF2Vs3hYY57NC/Kx6c6nPrOTqhQUhYXKGOq4G5JoxD1r3kZKRq
+	 V+DG0W0KDqpjZ5Q05N1IHqMTSoEh62HnlIA2zLl6bT1dxTp/1cd3I5zHbyJ2xhRK1R
+	 M8sfD+SFnHb19ZBW0s3wM0h3XEIRP6lD4pDH67rX4SHqv2VmLg2Jit/vui3KTRnUG5
+	 8YdFJKKJEAfm19xPyI2q93TTak/qPEM9fv+O4vlxD8Wds7UBLQknJLJn4T+WtVzIEr
+	 0NRC/dyxyuhsA==
+Date: Mon, 14 Dec 2026 22:07:19 -0800
 From: Eric Biggers <ebiggers@kernel.org>
 To: sashiko-reviews@lists.linux.dev
 Cc: Jens Axboe <axboe@kernel.dk>, linux-fscrypt@vger.kernel.org,
 	linux-ext4@vger.kernel.org, tytso@mit.edu
-Subject: Re: [PATCH 1/5] blk-crypto: Use RCU and hlist_nulls for keyslot
- lookups
-Message-ID: <20261215055859.GE2830@sol>
+Subject: Re: [PATCH 3/5] blk-crypto-fallback: Pass flags=0 to
+ skcipher_request_set_callback()
+Message-ID: <20261215060719.GF2830@sol>
 References: <20261214022608.72385-1-ebiggers@kernel.org>
- <20261214022608.72385-2-ebiggers@kernel.org>
- <sashiko-outbox-267691@kernel.org>
+ <20261214022608.72385-4-ebiggers@kernel.org>
+ <sashiko-outbox-267677@kernel.org>
 X-Mailing-List: linux-fscrypt@vger.kernel.org
 List-Id: <linux-fscrypt.vger.kernel.org>
 List-Post: <mailto:linux-fscrypt@vger.kernel.org>
@@ -61,64 +61,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-267691@kernel.org>
+In-Reply-To: <sashiko-outbox-267677@kernel.org>
 
-On Mon, Dec 14, 2026 at 02:41:36AM +0000, sashiko-bot@kernel.org wrote:
+On Mon, Dec 14, 2026 at 02:37:18AM +0000, sashiko-bot@kernel.org wrote:
 > [Severity: Medium]
-> Can this leave a stale key in hardware when keyslot_program() fails on a
-> recycled slot?
+> Can clearing CRYPTO_TFM_REQ_MAY_SLEEP cause skcipher_copy_iv() to fail
+> encrypted I/O under memory pressure when union blk_crypto_iv on the stack
+> is not 16-byte aligned?
 > 
-> Previously, slot->key stayed in slot_hashtable on failure so a later
-> blk_crypto_evict_key() still found the slot and called keyslot_evict().
-> Now slot->key is cleared and unhashed beforehand, so
-> __blk_crypto_evict_key() returns 0 without evicting the old key.
+> Both functions allocate union blk_crypto_iv iv on the stack without an
+> explicit alignment attribute, so it only has __le64 alignment (4 or 8
+> bytes).  Synchronous drivers such as padlock-aes set cra_alignmask = 15,
+> which xts(aes) propagates in xts_create().
 > 
-> Hardware drivers do not wipe the slot on error; for example,
-> qcom_ice_program_wrapped_key() returns on qcom_scm_ice_set_key() failure
-> without calling qcom_scm_ice_invalidate_key().  That leaves stale key
-> material in hardware, breaking the blk_crypto_evict_key() guarantee.
+> When iv.bytes is not 16-byte aligned, skcipher_walk_first() calls
+> skcipher_copy_iv(), which now allocates a bounce buffer with GFP_ATOMIC
+> instead of GFP_KERNEL.  Under memory pressure, kmalloc() can return -ENOMEM
+> and fail the bio with BLK_STS_IOERR.
 > 
-> Requiring keyslot_program() implementations to wipe the slot on failure,
-> or calling keyslot_evict() for the previous key when programming fails
-> (accounting for blk_crypto_fallback already evicting on error), would
-> preserve the eviction guarantee.
+> Marking union blk_crypto_iv as __aligned(16) would avoid the
+> skcipher_copy_iv() allocation for synchronous drivers with
+> cra_alignmask <= 15.
 
-We currently don't define the behavior in this case.  But calling
-keyslot_evict() makes sense, just in case it actually has an effect.
+It's exceedingly rare to still be using a legacy driver like padlock-aes
+that could theoretically run into this issue.
 
-> >  	/* List of idle slots, with least recently used slot at front */
-> > @@ -183,9 +185,10 @@ struct blk_crypto_profile {
-> >  	/*
-> >  	 * Hash table which maps struct *blk_crypto_key to keyslots, so that we
-> >  	 * can find a key's keyslot in O(1) time rather than O(num_slots).
-> > -	 * Protected by 'lock'.
-> > +	 * Updates are protected by both 'lock' and 'idle_slots_lock'.  Lookups
-> > +	 * are lockless under RCU using hlist_nulls.
-> >  	 */
-> > -	struct hlist_head *slot_hashtable;
-> > +	struct hlist_nulls_head *slot_hashtable;
-> >  	unsigned int log_slot_ht_size;
-> >  
-> >  	/* Per-keyslot data */
-> 
-> [Severity: Medium]
-> Does shrinking lock from struct rw_semaphore to struct mutex introduce
-> cacheline false sharing with the read-mostly lookup fields?
-> 
-> On 64-bit SMP, the 8-byte smaller mutex shifts idle_slots_wait_queue.lock
-> into the same 64-byte cacheline as num_slots.  blk_crypto_put_keyslot()
-> unconditionally calls wake_up() on every 1->0 transition, acquiring
-> wq_head->lock even with no waiters and bouncing num_slots across CPUs.
-> 
-> The shift also pulls slots (read on every encrypted I/O via
-> blk_crypto_keyslot_index()) into the same cacheline as idle_slots,
-> idle_slots_lock, slot_hashtable, and log_slot_ht_size.  On multi-core
-> workloads with concurrent 0<->1 transitions, both lookup cachelines bounce.
-> 
-> Grouping num_slots, slot_hashtable, log_slot_ht_size, and slots together
-> and separating them from the mutable locks, waitqueue, and idle_slots list
-> would avoid this false sharing.
-
-I'll optimize the struct layout as requested.
+But until we can switch this code to use the lib/crypto/ APIs don't have
+this problem, sure, we can align the IV to 16 bytes on the stack.
 
 - Eric
