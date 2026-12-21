@@ -1,54 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797799358;
-	b=FBp3bcQxzrKptFTIGptX4xPbdUJC5t/PWXJgPeZeje5rP4PC8DV9xqHLrY40Ox75OsU8
-	 DxBS5A48gabHO5hBR5gQTyzKO4f/hRFRh6SXfOR1BNVXXBUTGYMfSbOO+2lPSaCEcTnIi
-	 mvvfZcfNU9l/seN3DjEXgNrOOz4oI64b91eKNmTjZ5TmsWK8ZklyLlS1uMPcVanqXILo/
-	 rCMHvF2vF55L0wIhs93U277CocN/EhenhWA0z6m1IWQioudsVU2F1niNdw0YSvIrpeHJt
-	 l2ONMoWfJxJyO+1l31dfwIWwvv7dBj/mnLNwoOvnbhZi5/BVmdIx0wORqAa07DP2VfQ==
+	t=1797855312;
+	b=GSmxLgtMeiyR+aMgLnrTM0O08osZt+obdG9mGutlcLimWmM5Ia7DEvvRcQh/u7k3vVta
+	 +Ai8ipSlr5glBAJx4sOoAF7VqJiIoAz6Xeie0YFDaQPg7OqY8GpBNf93yEV7bFeLEr+/G
+	 R7cNJ51UYq6J10+xr5bSNLGUeRGfpCkjMAQN7TzNczNU9vvOjvXULw284ubTGUu4RLoaK
+	 hh/Q909mhxHgyC4wJABqApbIfCdglYgu2chpQU1jkfCh39xX5g6tXSKQG+tvgcIe68XiD
+	 a974Fn7ubYaZn0s1oSnns2kEcI6tIl8/8FeTq86q/WujiqHI4Rtag7kSzNlZRKkc7cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797799358;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=KjuZZ0mqvUD/TzjDa5Z6AyeN+5enIa5Mh4cA+Jaw+Lg=;
-	b=10+/O5jML9pJSTp/3yf+T0zCpRf/yrCXXm1aiW7UihRX1iLhTtbGqnytpRzXUxZSh0pC
-	 FtI9dNOUGM96fYxYDP3HJLw8aHAxAZKj5l9tXPo8QVzSUSFzob7j0gTGFot0PG5imb5nI
-	 8Cf2Ow/8t76OKsUHowmpuyk+524P6Bc6IWfwBnPaZcQnUDhFU4jMSQip9b2O3DDFmo8nb
-	 j2TatHRgEAShZ2I1+Jn4v8ch2OprzbRQEazUIrTNiSuiq5mWvb8AFLQR3S4XWwGLUKElH
-	 ZV4MG2iqrNcIrotHpbQu/WelZMH0g/MN/gnD06/xP7TpV0kyG3yKQnE8g7InzDhjllQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797855312;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0NX4w+P5ti196O9AqHruYkRA3EFZcNiTaQCAQ3xDmqQ=;
+	b=ZdtMUBe65FObTv+fCL8LdJyABGm295tu8jtn7UqrZfVQ6xDqUw6aMsDe3uEDWCHK8oMR
+	 hXKgNIlqaTLmjmwtExkQqqUbduFEowsApMZ4ApSw9UIw19tXsuamBadNGSwo5N8tKIwvR
+	 YdlqY7qhj1fR2kqbSYRr3cB2U73sajRwWt1Uh+l4xaUW+sxw3OM/N+jv+/NIca3K+nyVp
+	 2hp7WLeBbQw/oS8NnDXhQ60kIrbb77GfB6VGYyE2T34TIJH6KEfOOtEEdmSV3kvpOfI76
+	 Z+TcDNzJvFXt3cuheQH8jyWvjVQISMo03JFjMgte3cs0Y1509cXmDXqxJc0TdQ9nOcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZkkSre3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWDzBlwy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BE4D606A31A;
-	Sun, 20 Dec 2026 20:42:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59A5A606A332;
+	Mon, 21 Dec 2026 12:15:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZkkSre3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9BC31F000D9;
-	Sun, 20 Dec 2026 20:42:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWDzBlwy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEE5A1F000D9;
+	Mon, 21 Dec 2026 12:15:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797799358;
-	bh=KjuZZ0mqvUD/TzjDa5Z6AyeN+5enIa5Mh4cA+Jaw+Lg=;
-	h=Date:From:To:Cc:Subject;
-	b=dZkkSre3yBJ1Vv9Z/jezhi+hdPqwb57Zr/zWQJI8LyQPWJg2uGU6VC3JHaDx4vN8R
-	 V4QOdbHbHl4eq/WH55N5o4C+z4rV0S2CxwyQWF+7x7OmwSh0kkCkVKUJDDmbPY8ri6
-	 OEwYzbw970e8y1hrBoOEce0aFnjAy+2zB+DvJoX3rvpXDTztYndEzmku5rAj92ZUsf
-	 fRZCh4BT7QWXPo03lOXQ2dH+Za6E2lc+t7l+nEXUPmK4E1MmRzXl5OyaWiPnY3K7NA
-	 8SBoDHAaRzrv/q37zoPCCEaREsedx9FLGE1/dZdnm6e0kR4VuPl3vZqe73Uc60GibL
-	 9lmNrUj9uzWOg==
-Date: Sun, 20 Dec 2026 12:42:32 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-fscrypt@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Theodore Ts'o <tytso@mit.edu>,
-	Jaegeuk Kim <jaegeuk@kernel.org>, David Sterba <dsterba@suse.com>,
-	Suyuan Wang <stevewong@hust.edu.cn>,
-	Tal Zussman <tz2294@columbia.edu>, Thorsten Blum <blum@kernel.org>
-Subject: [GIT PULL] fscrypt updates for 7.5
-Message-ID: <20261220204232.GD9722@quark>
+	s=k20260515; t=1797855312;
+	bh=0NX4w+P5ti196O9AqHruYkRA3EFZcNiTaQCAQ3xDmqQ=;
+	h=Date:Cc:Subject:To:References:From:In-Reply-To;
+	b=OWDzBlwyZPtg3P3yfd3+kVs4fF5R7KY1qbXJBERVmyrUP7BhiK1I1paVK1HAOIu0h
+	 kQ0TjgX7ZtetoWr9uO0v4TnzUORh79+/a4r93ioKEm5TJQ3K25g+mH+le+MjvXFzw8
+	 Rq3+EwTOjaW91D4FzUitS7bAQzn7KrDMZCWusL7EciVmvpYSwAowe+rDp8VQHtjpjI
+	 JZKFvr0j6l+a6ksG46oDBAoyjYlH3ZVlVPLVOUr9SejHxvccImvfuJcucHRxbzsV0T
+	 xCEkiTod6p+MAwagXrtN2MQ721vgf6VpPbe5LfP1GgQcAw2ufHgz7UVlMKkrfqSS/o
+	 eQm6iZozqaxRQ==
+Message-ID: <953b151e-4168-4392-acf6-22c69fbe0063@kernel.org>
+Date: Mon, 21 Dec 2026 20:15:07 +0800
 X-Mailing-List: linux-fscrypt@vger.kernel.org
 List-Id: <linux-fscrypt.vger.kernel.org>
 List-Post: <mailto:linux-fscrypt@vger.kernel.org>
@@ -58,71 +51,165 @@ List-Unsubscribe: <mailto:linux-fscrypt+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fscrypt+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Cc: chao@kernel.org, Jaegeuk Kim <jaegeuk@kernel.org>,
+ linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+ linux-mtd@lists.infradead.org, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 2/2] fscrypt: don't report errors as policy violation in
+ permitted context check
+To: Xiubo Li <xiubo.li@clyso.com>, linux-fscrypt@vger.kernel.org,
+ Eric Biggers <ebiggers@kernel.org>
+References: <20261218120533.2866891-3-chao@kernel.org>
+ <20261218120533.2866891-4-chao@kernel.org>
+ <b08c8359-0a79-4dae-ace4-34b1de4a9556@clyso.com>
+Content-Language: en-US
+From: Chao Yu <chao@kernel.org>
+In-Reply-To: <b08c8359-0a79-4dae-ace4-34b1de4a9556@clyso.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-The following changes since commit b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f:
+Xiubo,
 
-  Linux 7.4-rc4 (2026-11-22 14:57:40 -0800)
+Thanks for the review.
 
-are available in the Git repository at:
+On 12/19/26 14:41, Xiubo Li wrote:
+> On Fri, Dec 18, 2026 at 12:05:35PM +0000, Chao Yu wrote:
+>> Let's introduce fscrypt_check_permitted_context() which returns 0 if
+>> permitted, -EPERM if forbidden, or another -errno code on error, and
+>> convert all callers to it, so that they only warn on and report a real
+>> policy violation, and propagate the real error otherwise.
+> 
+> I tested this on ceph-client testing (52117d176e39, 7.4.0-rc2, KASAN),
+> with a full kernel built with and without the series.  The test
+> injected -ENOMEM with failslab, limited to stacks through
+> fscrypt_get_encryption_info():
+> 
+>   ceph open, uncached child:  before 1/2: EIO + WARNING
+>                               1/2 only:   EPERM
+>                               1/2 + 2/2:  ENOMEM
+>   ceph rename into subdir:    EXDEV -> ENOMEM
+>   ext4/f2fs lookup of subdir: EPERM + "Inconsistent encryption
+>                               contexts" -> ENOMEM, no warning
+>   ext4/f2fs rename and link:  EXDEV -> ENOMEM
+> 
+> A real policy mismatch (another key, or an unencrypted child) still
+> gives EPERM on open and EXDEV on link/rename, on ceph.  There was no
+> KASAN report in any run.  fs/{crypto,ceph,ext4,f2fs,ubifs} also build
+> with W=1 and no new warnings, with UBIFS enabled and with
+> CONFIG_FS_ENCRYPTION=n.
+> 
+> Two other changes are not in the table in the commit message:
+> 
+> 1) ceph: if the MDS sends an fscrypt_auth that ceph_crypt_get_context()
+>    cannot parse, it returns -ENOBUFS.  I set such a value from libcephfs:
+>    1 byte long in one test, an unknown cfa_version in the other.  On the
+>    first open(), link() and rename(), the error changes:
+> 
+>      open:         EPERM -> ENOBUFS
+>      link/rename:  EXDEV -> ENOBUFS
+> 
+>    The "Inconsistent encryption context" message is gone; only
+>    "fscrypt (ceph, inode ...): Error -105 getting encryption context"
+>    is left.  To be fair, a second open() of the same file already
+>    failed with ENOBUFS before this patch, through
+>    fscrypt_file_open() -> fscrypt_require_key().  Is ENOBUFS what we
+>    want to return to userspace for a broken context?
 
-  https://git.kernel.org/pub/scm/fs/fscrypt/linux.git tags/fscrypt-for-linus
+Seems even w/o patch 2/2, previously, open() may return ENOBUFS when dentry
+cache exists, then after patch 2/2, it becomes more consistent for all error
+paths now.
 
-for you to fetch changes up to 48dea64bd9503746bf030628c4720b777d9abf14:
+openat()
+  -> path_openat()
+    -> vfs_open()
+      -> ceph_open()                              [fs/ceph/file.c:386]
+        -> fscrypt_file_open()                    [fs/crypto/hooks.c:47]
+          -> fscrypt_require_key()                [fs/crypto/keysetup.c]
+            -> fscrypt_get_encryption_info(inode, false)
+              -> ceph_crypt_get_context()         [fs/ceph/crypto.c] => -ENOBUFS
 
-  fscrypt: Defensively check oname->len in fscrypt_fname_disk_to_usr() (2026-12-06 19:15:55 -0800)
+And ENOBUFS comes directly from ceph_crypt_get_context(), fscrypt_require_key()
+and fscrypt_get_encryption_info() just propagate it to caller, I guess if it's
+not appropriate to indicate the error ceph suffers in ceph_crypt_get_context(),
+yeah, we can change it.
 
-----------------------------------------------------------------
+For the log, we can return -EPERM from ceph_crypt_get_context() to keep caller
+to print "Inconsistent encryption context" message, or maybe we can print more
+details in below error path inside ceph_crypt_get_context()? Do you have any
+suggestion on this? :)
 
-- Forbid setting an encryption policy on immutable or append-only
-  directories
+static int ceph_crypt_get_context(struct inode *inode, void *ctx, size_t len)
+{
+	struct ceph_inode_info *ci = ceph_inode(inode);
+	struct ceph_fscrypt_auth *cfa = (struct ceph_fscrypt_auth *)ci->fscrypt_auth;
+	u32 ctxlen;
 
-- Fix a bug where the key quota could be temporarily double-charged
+	/* Non existent or too short? */
+	if (!cfa || (ci->fscrypt_auth_len < (offsetof(struct ceph_fscrypt_auth, cfa_blob) + 1)))
+		return -ENOBUFS;
 
-- Fix a bug where the "test_dummy_encryption=v1" mount option could
-  cause a casefolded directory to inherit a v1 encryption policy
+	/* Some format we don't recognize? */
+	if (le32_to_cpu(cfa->cfa_version) != CEPH_FSCRYPT_AUTH_VERSION)
+		return -ENOBUFS;
 
-- Many cleanups including adding defensive checks, removing unused
-  code, adding a helper macro, and updating outdated comments
+	ctxlen = le32_to_cpu(cfa->cfa_blob_len);
+	if (ctxlen > ci->fscrypt_auth_len -
+		     offsetof(struct ceph_fscrypt_auth, cfa_blob))
+		return -ENOBUFS;
 
-----------------------------------------------------------------
-Eric Biggers (7):
-      fscrypt: Remove extra newlines from log messages
-      fscrypt: Clean up outdated and incorrect comments
-      fscrypt: Defensively clear dangling crypto_buf pointer
-      fscrypt: Defensively check max_len in fscrypt_prepare_symlink()
-      fscrypt: Don't allow test_dummy_encryption to create v1 casefolded dirs
-      fscrypt: Avoid temporarily double-charging the key quota
-      fscrypt: Defensively check oname->len in fscrypt_fname_disk_to_usr()
+> 
+> 2) ext4: I removed the encryption xattr of a subdirectory offline with
+>    "debugfs -w -R 'ea_rm <ino> c'" and kept the encrypt flag. Lookup
+>    now fails with ENODATA instead of EPERM, and the "Inconsistent
+>    encryption contexts" warning is gone; only "Error -61 getting
+>    encryption context" is left.  The kernel-doc says the lookup/open
+>    check is there for "malicious offline violations".  Eric, should a
+>    missing context on an inode that has the encrypt flag still be
+>    treated as a violation?  Either way, the row "error getting
+>    context/policy, e.g. -ENOMEM" reads as if only transient errors
+>    change.
 
-Suyuan Wang (1):
-      fscrypt: Don't set a policy on immutable or append-only directories
+In an earlier version I mapped -ENODATA to -EPERM, and Eric suggested
+returning err directly since IS_ENCRYPTED() is already true for both
+inodes, making -ENODATA an unexpected error, let's see what Eric thinks.
 
-Tal Zussman (2):
-      fscrypt: remove fscrypt_pagecache_page()
-      fscrypt: remove fscrypt_is_bounce_page()
+Either way, I'll update the commit message table to not imply only
+transient errors will be propagated.
 
-Thorsten Blum (4):
-      fscrypt: Add FSTR() helper macro
-      btrfs: Use FSTR() for the "default" name
-      f2fs: Use FSTR() in f2fs_do_make_empty_dir()
-      ubifs: Use FSTR() in ubifs_xattr_{set,get,remove}()
+> 
+>> -EXPORT_SYMBOL(fscrypt_has_permitted_context);
+>> +EXPORT_SYMBOL_GPL(fscrypt_check_permitted_context);
+> 
+> The export change is not mentioned in the commit message.
+> 
+>> Cc: stable@vger.kernel.org
+> 
+> This does not apply to v6.12 or v6.18: fs/crypto/hooks.c and
+> fs/ext4/namei.c conflict there, even with 1/2 applied.  Together with
+> the errno changes above, maybe it is better without Cc: stable.  1/2
+> alone already fixes the ceph WARNING/EIO, and it applies to v6.12 and
+> v6.18 as is.
+> 
+> Nit: checkpatch --strict reports 6 "Alignment should match open
+> parenthesis" checks: fs/ceph/file.c:994,998, fs/crypto/hooks.c:118,125,
+> fs/ext4/namei.c:1801 and fs/f2fs/namei.c:546.
+> 
+> Not caused by this series, but I noticed it while testing:
+> ceph_atomic_open() is the only place where ceph does this check.
+> ceph_lookup() does not do it (ext4, f2fs and ubifs do it in lookup).
+> So for a directory with a mismatched or missing context, only the
+> first uncached open() fails.  The second open() of the same directory
+> succeeds, and so does stat() followed by open().  This happens without
+> the series, with 1/2 alone, and with both.  Regular files are still
+> refused by fscrypt_file_open().  That is a separate ceph issue.
 
- Documentation/filesystems/fscrypt.rst |  2 +-
- fs/btrfs/inode.c                      |  3 +-
- fs/btrfs/ioctl.c                      |  3 +-
- fs/btrfs/super.c                      |  3 +-
- fs/crypto/block.c                     | 12 +++---
- fs/crypto/crypto.c                    | 34 ++++++----------
- fs/crypto/fname.c                     | 33 +++++++++-------
- fs/crypto/fscrypt_private.h           | 26 ++++++-------
- fs/crypto/hooks.c                     |  4 +-
- fs/crypto/keyring.c                   | 30 ++++++++------
- fs/crypto/keysetup.c                  | 30 ++++++++++----
- fs/crypto/keysetup_v1.c               |  4 +-
- fs/crypto/policy.c                    | 32 +++++++--------
- fs/f2fs/dir.c                         |  7 +---
- fs/ubifs/xattr.c                      |  6 +--
- include/linux/fscrypt.h               | 73 ++++++++++++-----------------------
- 16 files changed, 140 insertions(+), 162 deletions(-)
+Thanks for catching that, I will update them in v2.
+
+Thanks,
+
+> 
+> Thanks,
+> - Xiubo
+> 
+
