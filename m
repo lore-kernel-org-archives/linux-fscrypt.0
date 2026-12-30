@@ -1,47 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619253;
-	b=2I51RImk7UyEbZ6gWv+GeguNhmd2nCngLWwcursFvF+aamQyA7AkPGX8Hzy3V2g1fsUs
-	 EV2wRkjHsWXZ31qSKVvoRMLUP8Udr1vskctaN4/NkFhzPgY51syqz+Bwa79MNnuG7LkH7
-	 9lVDbZBPA8vDfcX0M1Whkwwq6VJzL6S1DQqFm5qzsb9F0iOBcPpIRH/Y7tN6yNPY6frGj
-	 ynqs1v0ydX5PcDyY6se1iGlVpikxgSkZ3syPy2/8EXF39PxiMlP6tuG0RZVsbMXk3x/n8
-	 dTWJsWSb60T3DVLGvsHTc2IMzGXCssqZ8tSuhIMWYIyegoLRLrm0OebQj+ZVNehqWTw==
+	t=1798620059;
+	b=BnKVWZArkld78lw1So6PEVMfb7nQL0KFys4b6y5tXKb6E2bMyHeX8pC4evrH6gJ2Xbst
+	 DPiKCXheNR4VjRMg84Kw7sTDN0TF2ii8CLHFQGZxAM5zYPwIgTayLvwEoP+vDR/D+nO8r
+	 OrMZ4Kk7IFyikbpDvqtbtacDkXDlX0QVF48prPoLqLQEcY1nuskpCZDCUCIJOSogg05nn
+	 3MixCQSQ5bWDd7AD6+l9pWqPGcwXtEf0RInhV4pp5zAD4cpbT77AAw8ExXdztJ+jygCNm
+	 Y0d0JKJd/5msMSpdXMkGXjPKJB93mTZoUayP7lq7/uebwrcpVB2hCTEuOafFZ4gpZYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619253;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QPY8k3Eox2tBF6UgQKPTZ43bs9HVBuUZub8/U5f6600=;
-	b=pyaVNmSoja+KQ7FfGL5jQlKXjCqM1ZdusqxE7JAFd34aPxWeAIo6EQN5C2axDqtrTa/L
-	 KGFuoloa2mpkQmpyFeGS0p4lkuDbEXJWHflMeT2lhog/Kafs4/Zn7/nCc/y98jpq1IsHs
-	 OnI6sjJFYGBEn5us3HlJqkowCT4k8NDC68CZMxcueGJzMbdPubLtR92RbejB9ugvJJHZW
-	 0NVpvmqv4gyNT+/q/dwdL5kEWzBUiXPo5EeEuTPJy1xrnDnDRaA1qA+Y1/083uCpei4Np
-	 npI7uRztJcNjFc0dPksQq+R9L/Ej7s5NlncjNQ/GcOJoPQ7KbIwcBS5sWUrfy6XwSYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620059;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=BwdQRfec91LTgHcXEfeE8e/LnHBRYMVriFJcfch/sx0=;
+	b=JPSzbV3wyIugmKm5VX4ggAMSCf3Uv+rISQ64siiMpUqQB60DOdgKC3u88LhLxb/h6B8E
+	 xzQSTlJ5C9okTzKAerTfhHDee7xDyY4fmCwwHPvUVN22nKdIxk0Z6XRYWJiRWGdkct6g9
+	 ADmQqsFpnjPIcuP/imh5qJxS9RRXqLu0BIk1utfYjt/s7JZMGqrYieD3Tu54BFPT6YGvU
+	 D9eo92xkiITSii6Z97q5NuSrTfkk7zwTsaOfElpnPDYivludri6jYx0IRLFs2OrZW5Kng
+	 dkdA0NDTkszSKybO6Ay8SK7/24+tD2ExVceTyj1DK3qGbYy0bx6phFT/+dlms9xlZkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NaVw4QAx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XzhJdt/S";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F492606A31F;
-	Wed, 30 Dec 2026 08:27:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE3E606A31F;
+	Wed, 30 Dec 2026 08:40:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NaVw4QAx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C738D1F000D9;
-	Wed, 30 Dec 2026 08:27:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzhJdt/S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF3AA1F008B4;
+	Wed, 30 Dec 2026 08:40:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798619253;
-	bh=QPY8k3Eox2tBF6UgQKPTZ43bs9HVBuUZub8/U5f6600=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=NaVw4QAxgUycd1F3x1C8XG9agcIIbQ7vpzopQhg+TVx8QwUNBrOu1mmDo61mgQ9yE
-	 TRuemnCk2Y6GBakSDqzslJHVF1zy/0WPbbTRy8wicZXiLnRTCOU0m7tBYxZFfan5J8
-	 FBJ2TTaN3dboCASJxHAGrCaaUVUB3gm4IxKB/3Bgi9h5KSvt/Kf6XMjzSBLTX4+oKI
-	 jqlrXKrQ3IgBXpIHzuo6iqYeGWKxQCik4jqG0VVnPNTfMAcdig2KiO5m6eWVJXla54
-	 Roe3hmLCHq+JljLTl5iZgAeoAI7kB9/r+MtcCCoTm3vrv1Ljx5Ai/7XX73FWk1pxNn
-	 fy6Qd9ZelkQXA==
-Message-ID: <f4a06c73-533e-4ebb-b3cb-55c6e094e6e2@kernel.org>
-Date: Wed, 30 Dec 2026 16:27:28 +0800
+	s=k20260515; t=1798620059;
+	bh=BwdQRfec91LTgHcXEfeE8e/LnHBRYMVriFJcfch/sx0=;
+	h=From:To:Cc:Subject:Date;
+	b=XzhJdt/St7gX85qaSNjakbhuu0AoQGYzd1cUaik5jM6iGW75GRqEzdDcolDBJIPCq
+	 ICCs4cXbBqghy1EX09PmoJiXDRW52Ufsh1SV258yVzqEv9GLAtR1+sKL/CoWkLeP/A
+	 t0vs/OJQsz2NLTgZBNVsNtG04kn1G87xgE5pPBVMIhYpm6t00rUelHoJO3bYSrs22j
+	 MyCrMN/JguP67V3lGsfdzTI9UQtFnARKSwwkTf+6nyI6CAKDRv2ii14RxPlApakf9v
+	 3R//gk+Y0+RlhehsvNIyQsgyH45xrHB4n7U3TNUsSgmUK4tHONdlDNLUmNVe4q601z
+	 pU4UdMs4vrMUQ==
+From: Chao Yu <chao@kernel.org>
+To: linux-fscrypt@vger.kernel.org,
+	Eric Biggers <ebiggers@kernel.org>
+Cc: Jaegeuk Kim <jaegeuk@kernel.org>,
+	Xiubo Li <xiubo.li@clyso.com>,
+	linux-ext4@vger.kernel.org,
+	linux-f2fs-devel@lists.sourceforge.net,
+	linux-mtd@lists.infradead.org,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Chao Yu <chao@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/2] ceph: return -EPERM on inconsistent encryption context in ceph_atomic_open()
+Date: Wed, 30 Dec 2026 08:40:52 +0000
+Message-ID: <20261230084051.3372853-3-chao@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: linux-fscrypt@vger.kernel.org
 List-Id: <linux-fscrypt.vger.kernel.org>
 List-Post: <mailto:linux-fscrypt@vger.kernel.org>
@@ -51,108 +64,42 @@ List-Unsubscribe: <mailto:linux-fscrypt+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fscrypt+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org, Jaegeuk Kim <jaegeuk@kernel.org>,
- linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
- linux-mtd@lists.infradead.org, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] fscrypt: don't report errors as policy violation in
- permitted context check
-To: Xiubo Li <xiubo.li@clyso.com>, linux-fscrypt@vger.kernel.org,
- Eric Biggers <ebiggers@kernel.org>
-References: <20261218120533.2866891-3-chao@kernel.org>
- <20261218120533.2866891-4-chao@kernel.org>
- <b08c8359-0a79-4dae-ace4-34b1de4a9556@clyso.com>
- <953b151e-4168-4392-acf6-22c69fbe0063@kernel.org>
- <57c614be-21e0-4f39-abb3-1aa9942734c4@clyso.com>
-Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <57c614be-21e0-4f39-abb3-1aa9942734c4@clyso.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 12/21/26 21:08, Xiubo Li wrote:
-> On Mon, Dec 21, 2026 at 08:15:07PM +0800, Chao Yu wrote:
->> Seems even w/o patch 2/2, previously, open() may return ENOBUFS when dentry
->> cache exists, then after patch 2/2, it becomes more consistent for all error
->> paths now.
-> 
-> Yes.  -ENOBUFS has been there since 2d332d5bc424 ("ceph: fscrypt_auth
-> handling for ceph"), it is not something this series adds.  2/2 only
-> lets it reach the first open(), link() and rename() too.
-> 
-> One small note: the cached open() gives -ENOBUFS for regular files
-> only.  ceph_open() calls fscrypt_file_open() only for S_ISREG, so a
-> cached open() of a directory with a broken context still succeeds.
-> That is the separate ceph issue from the end of my last mail.
-> 
->> For the log, we can return -EPERM from ceph_crypt_get_context() to keep caller
->> to print "Inconsistent encryption context" message, or maybe we can print more
->> details in below error path inside ceph_crypt_get_context()? Do you have any
->> suggestion on this? :)
-> 
-> I would do neither, and leave ceph_crypt_get_context() alone in this
-> series.
+From: Chao Yu <chao@kernel.org>
 
-I see.
+In ceph_atomic_open(), when fscrypt_has_permitted_context() fails, err is
+still 0, so jumping to out_req returns 0 without calling finish_open() or
+finish_no_open().  This triggers the VFS warning
+"->atomic_open() left file->f_path.dentry unset!" and returns -EIO instead
+of -EPERM.
 
-> 
-> -EPERM from ->get_context() does not look right to me:
-> 
-> - ->get_context() is not only called for the permitted context check.
->   Every fscrypt_get_encryption_info() caller gets its return value, so
->   open() and truncate (through fscrypt_require_key()), readdir() and
->   so on would fail with -EPERM, with no "Inconsistent encryption
->   context" message there.
-> 
-> - After 2/2, -EPERM from fscrypt_check_permitted_context() means "the
->   two policies differ".  If a filesystem returns -EPERM for a context
->   it cannot read, the two cases are mixed again, only one level down,
->   and link/rename map it back to -EXDEV.
-> 
-> The ceph case is the same question as the ext4 one in 2): the inode is
-> marked encrypted, but there is no context that can be read.  ext4
-> reports it as -ENODATA, ceph as -ENOBUFS.  The MDS stores fscrypt_auth
-> as an opaque blob and does not check it, so for ceph this is the
-> "somebody else wrote a bad context" case as well.  I think both should
-> get the same answer.  If Eric wants them to stay a policy violation,
-> the place for that is fscrypt_check_permitted_context(), which can map
-> the ->get_context() error for every filesystem, not ceph's
-> ->get_context().  If the error is returned as is, as Eric suggested to
-> you before, that is fine for ceph too.
-> 
-> For the log, I don't think ceph needs more. fscrypt_get_encryption_info() already prints
-> 
->   fscrypt (ceph, inode ...): Error -105 getting encryption context
-> 
-> which has the inode and the reason, and it is rate limited.  Losing the
-> "Inconsistent encryption context" line for this case is OK, since that
-> message is now for a real policy mismatch only.
-> 
-> -ENOBUFS itself is an odd errno to return to userspace, I agree, but
-> that is for ceph to sort out and not for a fix that goes to fs/crypto.
-> If we change it, I will send it as a separate ceph patch.
+Set err = -EPERM before jumping to out_req.
 
-Yes, it makes sense.
+Cc: stable@vger.kernel.org
+Fixes: 94af0470924c ("ceph: add some fscrypt guardrails")
+Signed-off-by: Chao Yu <chao@kernel.org>
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
+---
+v2:
+- Add Reviewed-by and Tested-by tags from Xiubo Li.
 
-> 
-> 
->> Either way, I'll update the commit message table to not imply only
->> transient errors will be propagated.
-> 
-> Thanks.  Maybe name the two cases there, a missing context (-ENODATA,
-> seen on ext4) and a context that ceph cannot parse (-ENOBUFS), so the
-> errno change is easy to find later.
+ fs/ceph/file.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Sure, I'll explicitly list both cases (-ENODATA for missing context and
--ENOBUFS for unparseable ceph context) in the commit message table and
-send v2 soon.
-
-Thanks for the thorough testing and feedback!
-
-Thanks,
-
-> 
-> Thanks,
-> - Xiubo
+diff --git a/fs/ceph/file.c b/fs/ceph/file.c
+index bbb986781891..49b6e66d2577 100644
+--- a/fs/ceph/file.c
++++ b/fs/ceph/file.c
+@@ -992,6 +992,7 @@ int ceph_atomic_open(struct inode *dir, struct dentry *dentry,
+ 			pr_warn_client(cl,
+ 				"Inconsistent encryption context (parent %llx:%llx child %llx:%llx)\n",
+ 				ceph_vinop(dir), ceph_vinop(d_inode(dentry)));
++			err = -EPERM;
+ 			goto out_req;
+ 		}
+ 
+-- 
+2.49.0
 
